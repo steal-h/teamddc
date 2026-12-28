@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<script>(()=>{const V='05358b25';const chk=async()=>{try{const t=await (await fetch('index.html?t='+Date.now(),{cache:'no-store'})).text();const m=/app\.html\?v=(\w+)/.exec(t);if(m&&m[1]!==V){let k='ddcUpd'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1);}catch{return;}location.replace('app.html?v='+m[1]);}}catch{}};chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk();});setInterval(chk,300000);})();</script>
+<script>(()=>{const V='537c76ba';const chk=async()=>{try{const t=await (await fetch('index.html?t='+Date.now(),{cache:'no-store'})).text();const m=/app\.html\?v=(\w+)/.exec(t);if(m&&m[1]!==V){let k='ddcUpd'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1);}catch{return;}location.replace('app.html?v='+m[1]);}}catch{}};chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk();});setInterval(chk,300000);})();</script>
 <meta name="robots" content="noindex">
 <script>if(!('serviceWorker' in navigator)||!navigator.serviceWorker.controller)location.replace('index.html?r=1');</script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1D2117"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="TEAM DDC"><link rel="apple-touch-icon" href="icon-192.png">
@@ -1219,12 +1219,17 @@ html.share-mode .pc .beam,html.share-mode .pc .meteor,html.share-mode .pc .ldot{
 /* 자동 카메라 분할 화면: 떨어져 있는 다른 팀원 무리를 오른쪽 아래 작은 화면으로 */
 .rp-pip{position:absolute;right:12px;bottom:12px;width:min(32%,380px);aspect-ratio:4/3;border:2px solid var(--accent);border-radius:6px;overflow:hidden;background:#14170F;
   box-shadow:0 6px 24px rgba(0,0,0,.55);opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s;pointer-events:none;z-index:3}
+.rp-pip:not(.on){visibility:hidden}
 .rp-pip.on{opacity:1;transform:none}
 .rp-pip canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .rp-grp{display:none;gap:4px;flex-wrap:wrap;pointer-events:none}
 .rp-grp.on{display:flex}
 #rpGrpMain{position:absolute;left:14px;top:52px;z-index:2}
-#rpGrpSub{position:absolute;left:6px;top:6px;right:6px}
+#rpGrpSub{position:absolute;left:6px;top:6px;max-width:calc(100% - 12px);box-sizing:border-box;
+  padding:3px 7px;font-size:11px;font-weight:700;background:#10140ee6;color:white;border-radius:4px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rpGrpSub.on{display:block}
+#rpGrpSub.hot{color:#ffca79;border-left:3px solid #ff9347}
 .rp-grp span{display:inline-flex;align-items:center;gap:5px;background:rgba(20,23,15,.86);border:1px solid #3A4030;border-radius:999px;padding:3px 9px 3px 4px;font-size:12px;color:var(--bone);white-space:nowrap}
 .rp-grp span i{width:18px;height:18px;border-radius:50%;display:inline-grid;place-items:center;font:700 11px/1 var(--num);color:#14170F;font-style:normal}
 .rp-grp span small{color:var(--dust);font-size:11px}
@@ -4407,7 +4412,7 @@ const RP_DEFAULTS = {
   crowd_scale: .6,     // 팀원끼리 붙어 있을 때 사진 크기 (1 = 원래 크기)
   crowd_dist: 30,      // 화면에서 이 픽셀보다 가까우면 '붙어 있음'
   avatar_r: 13,        // 팀원 사진 반지름 (픽셀)
-  quiet_speed: 60,     // 자동 카메라: 10배 이상으로 볼 때 교전 없는 구간 빨리감기 배속
+  quiet_speed: 85,     // 자동 카메라: 10배 이상으로 볼 때 교전 없는 구간 빨리감기 배속
   reel_speed: 12,      // 명장면 재생 배속
   zoom_far_m: 600,     // 자동 카메라: 가장 가까운 적이 이 거리(m)보다 멀면 넓게 봄
   zoom_near_m: 260,    // 적이 아주 가까울 때 화면에 담는 최소 범위(m)
@@ -4588,19 +4593,32 @@ function mapRow(o, code, z, y, now) {
   }
   return row;
 }
-const MAP_SHIFT = {Baltic_Main: [.00114, .00244], Erangel_Main: [.00114, .00244]};  // v294 손으로 맞추던 값 대신 계산: 차로 달린 자리 약 2천 곳이 지도 그림의 길 위에 가장 잘 놓이는 위치 (오른쪽 3.5px · 아래 7.5px, 3072px 기준)  // v166 오른쪽 2m · 아래 2m  // v165 오른쪽 5m 더  // v164 오른쪽 5m · 아래 5m  // v163 왼쪽으로 10m 더  // v162 왼쪽으로 5m 더  // v161 왼쪽으로 4m 더  // v159 왼쪽으로 3m 더  // v124 아래로 15m  // v118 위로 2m  // v115 위로 5m (10m 올렸다가 5m 내림)  // v112 에란겔 지도 그림이 살짝 왼쪽에 있어서 오른쪽으로 (맵 크기 비율, +면 오른쪽/아래)
-function mapShift(code) { return MAP_SHIFT[code] || [0, 0]; }
-const CHIP_TOWERS = {"Tiger_Main":[[0.1999,0.186],[0.204,0.3956],[0.2303,0.7116],[0.2946,0.2992],[0.3325,0.3902],[0.3625,0.2001],[0.3744,0.4473],[0.4183,0.6343],[0.5524,0.3071],[0.5648,0.4486],[0.6125,0.6183],[0.7762,0.553],[0.781,0.2728],[0.8868,0.3809]],"Neon_Main":[[0.1272,0.6793],[0.262,0.6241],[0.3289,0.872],[0.3466,0.2983],[0.3603,0.5495],[0.3786,0.4228],[0.4247,0.7029],[0.4566,0.7902],[0.517,0.5422],[0.567,0.7791],[0.5914,0.46],[0.6116,0.581],[0.8008,0.8773]],"Desert_Main":[[0.2305,0.3645],[0.3026,0.1792],[0.3417,0.6663],[0.3471,0.5874],[0.3573,0.3807],[0.465,0.3761],[0.4678,0.54],[0.4719,0.7368],[0.4786,0.1709],[0.4939,0.4286],[0.5324,0.225],[0.5358,0.3366],[0.5653,0.6854],[0.5747,0.5603],[0.6146,0.2355],[0.6302,0.4584],[0.7214,0.674],[0.7834,0.5844],[0.793,0.3232]],"Baltic_Main":[[0.2032,0.6465],[0.217,0.2584],[0.2212,0.3453],[0.3253,0.7076],[0.3267,0.4095],[0.4177,0.3802],[0.4274,0.4869],[0.4523,0.6324],[0.4639,0.8649],[0.484,0.2093],[0.4988,0.3777],[0.6219,0.4407],[0.6679,0.2825],[0.7171,0.5924],[0.7547,0.7285],[0.7615,0.3717],[0.8694,0.4127],[0.8836,0.5312]]};  // v119 블루칩 송신기 자리 (지금까지 리플레이에서 블루칩을 쓴 곳을 모아 만든 목록 + 이번 판에서 쓴 곳)
+// 에란겔 14경기 초반 이동 분포를 기본 지도와 확대 타일에 대조한 공통 보정.
+// 좌표 원점은 좌측 상단. 게임 좌표와 거리 계산은 그대로 두고 바탕만 확대한다.
+function mapSpan(code, span) {
+  return (code === "Baltic_Main" || code === "Erangel_Main") ? span * 1.004 : span;
+}
+const CHIP_TOWERS = {"Tiger_Main":[[0.1999,0.186],[0.204,0.3956],[0.2303,0.7116],[0.2946,0.2992],[0.3325,0.3902],[0.3625,0.2001],[0.3744,0.4473],[0.4183,0.6343],[0.5524,0.3071],[0.5648,0.4486],[0.6125,0.6183],[0.7762,0.553],[0.781,0.2728],[0.8868,0.3809],[0.4957,0.678],[0.7063,0.6353],[0.4913,0.8201],[0.1712,0.5769],[0.6678,0.4044],[0.8772,0.4931],[0.7918,0.3948],[0.5741,0.5373],[0.3893,0.7863],[0.7383,0.1893],[0.5893,0.2048],[0.7123,0.7348],[0.313,0.523],[0.1278,0.299]],"Neon_Main":[[0.1272,0.6793],[0.262,0.6241],[0.3289,0.872],[0.3466,0.2983],[0.3603,0.5495],[0.3786,0.4228],[0.4247,0.7029],[0.4566,0.7902],[0.517,0.5422],[0.567,0.7791],[0.5914,0.46],[0.6116,0.581],[0.8008,0.8773],[0.6143,0.8816],[0.4833,0.3151],[0.3615,0.1692],[0.7773,0.2673],[0.8285,0.5795],[0.7891,0.415],[0.696,0.7088],[0.8447,0.6891],[0.1218,0.2219],[0.2263,0.2845],[0.3012,0.7267],[0.1806,0.852],[0.6219,0.2927],[0.1535,0.3713]],"Desert_Main":[[0.2305,0.3645],[0.3026,0.1792],[0.3417,0.6663],[0.3471,0.5874],[0.3573,0.3807],[0.465,0.3761],[0.4678,0.54],[0.4719,0.7368],[0.4786,0.1709],[0.4939,0.4286],[0.5324,0.225],[0.5358,0.3366],[0.5653,0.6854],[0.5747,0.5603],[0.6146,0.2355],[0.6302,0.4584],[0.7214,0.674],[0.7834,0.5844],[0.793,0.3232],[0.762,0.7829],[0.2347,0.4763],[0.4477,0.0797],[0.1182,0.2863],[0.7392,0.4033],[0.1587,0.2135],[0.2371,0.5616]],"Baltic_Main":[[0.2032,0.6465],[0.217,0.2584],[0.2212,0.3453],[0.3253,0.7076],[0.3267,0.4095],[0.4177,0.3802],[0.4274,0.4869],[0.4523,0.6324],[0.4639,0.8649],[0.484,0.2093],[0.4988,0.3777],[0.6219,0.4407],[0.6679,0.2825],[0.7171,0.5924],[0.7547,0.7285],[0.7615,0.3717],[0.8694,0.4127],[0.8836,0.5312],[0.1384,0.475],[0.216,0.7701],[0.3543,0.2371],[0.4658,0.1397],[0.5393,0.4733],[0.5501,0.7664],[0.5798,0.6023],[0.6058,0.2229],[0.6768,0.7712],[0.7211,0.1677],[0.776,0.244]]};  // v119 블루칩 송신기 자리 (지금까지 리플레이에서 블루칩을 쓴 곳을 모아 만든 목록 + 이번 판에서 쓴 곳)
 function rpTowers(R) {  // 이 맵의 송신기 자리 + 이번 판에서 블루칩을 쓴 자리 (가까운 것은 하나로)
   if (R._towers) return R._towers;
   const L = (CHIP_TOWERS[R.map] || CHIP_TOWERS[{Erangel_Main: "Baltic_Main"}[R.map]] || []).map(q => [...q]), near = (x, y) => L.some(q => Math.hypot(q[0] - x, q[1] - y) < .006);
-  if (!L.length) for (const e of R.events) if ((e.k === "transmit" || e.k === "ftransmit") && e.x != null && !e.est && !near(e.x, e.y)) L.push([e.x, e.y]);  // v127 목록 있는 맵은 목록만
-  if (!(CHIP_TOWERS[R.map] || CHIP_TOWERS[{Erangel_Main: "Baltic_Main"}[R.map]])) for (const c of R.chipcalls || []) if (!near(c[1], c[2])) L.push([c[1], c[2]]);  // v127 송신기 목록이 있는 맵은 목록만 (블루칩을 아무 데나 버린 자리·멀티 보급 자리가 송신기로 보이던 것)
+  {
+    const add = (x,y) => {
+      if (x>0 && x<1 && y>0 && y<1 && !near(x,y)) L.push([x,y]);
+    };
+    for (const [x,y] of R.towerUses || []) add(x,y);
+    // 구형 기록은 드롭도 포함하므로 송신 또는 블루칩 보급과 일치한 위치만 사용.
+    if (!R.towerUses) for (const [t,x,y] of R.chipcalls || []) {
+      const match = (a,b) => Math.hypot(a-x,b-y)*R.size_m < 25;
+      if (R.events.some(e=>!e.est && ["transmit","ftransmit"].includes(e.k) && Math.abs(e.t-t)<2 && match(e.x,e.y)) ||
+          (R.packages||[]).some(q=>q[7]==="c" && q[0]>=t && q[0]-t<=60 && match(q[2],q[3]))) add(x,y);
+    }
+  }
   return R._towers = L;
 }
 function rpNearTower(R, x, y) {  // 송신기 목록이 있는 맵: 그 근처(80m)인지
   const L = CHIP_TOWERS[R.map] || CHIP_TOWERS[{Erangel_Main: "Baltic_Main"}[R.map]]; if (!L) return true;
-  return L.some(q => Math.hypot(q[0] - x, q[1] - y) * R.size_m < 150);
+  return rpTowers(R).some(q => Math.hypot(q[0] - x, q[1] - y) * R.size_m < 150);
 }
 function drawTower(c, x, y, s) {  // v121 TW-01 철탑: 배경 없이 격자 철탑 + 꼭대기 파란 불빛 (64칸 그림을 약 22px로)
   c.save(); c.translate(x, y); c.scale(s * .42, s * .42); c.translate(-32, -34);
@@ -4631,7 +4649,7 @@ function drawMapTiles(ctx, code, X, Y, S, W, H, dpr, base, now) {
   const want = Math.min(m.zmax, Math.max(0, Math.ceil(Math.log2(need / m.tile))));
   for (const z of [want - 1, want]) {
     if (z < 0 || m.tile * 2 ** z <= baseW) continue;
-    const n = 2 ** z, ts = S / n, sh = mapShift(code), x0 = X(0) + sh[0] * S, y0 = Y(0) + sh[1] * S;
+    const n = 2 ** z, ts = mapSpan(code, S) / n, x0 = X(0), y0 = Y(0);
     const cx0 = Math.max(0, Math.floor(-x0 / ts)), cx1 = Math.min(n - 1, Math.floor((W - x0) / ts));
     const cy0 = Math.max(0, Math.floor(-y0 / ts)), cy1 = Math.min(n - 1, Math.floor((H - y0) / ts));
     for (let y = cy0; y <= cy1; y++) {
@@ -4642,7 +4660,125 @@ function drawMapTiles(ctx, code, X, Y, S, W, H, dpr, base, now) {
     }
   }
 }
+// 피해 좌표가 없는 곳을 피해 구역으로 단정하지 않는다.
+// 원본 공격 ID가 없던 구형 리플레이는 근거리·시간 후보가 하나일 때만 연결한다.
+function rpPrepareEvidence(R) {
+  if(R._evidence68) return;
+  R._evidence68=true;
+  // 구형 캐시의 임의 목표 및 타 종류 피해로 생성된 연막 착지점은 사용하지 않는다.
+  if (!(R.v>=69)) for(const q of [...(R.throws||[]),...(R.foe_throws||[])]) {
+    if(!["grenade","molotov","smoke"].includes(q[4]))continue;
+    if(q[4]==="smoke" || q[7]===2 || (q[7] && !q._legacyImpact69) || !Number.isFinite(q[8]) || q[8]<0 || q[8]>(q[4]==="grenade"?8:15)){
+      q[5]=q[1];q[6]=q[2];q[7]=2;q[8]=null;
+    }else {q[7]=1;q._legacyImpact69=true;}
+  }
+  const mates=R._mates||[], people=[...R.players,...mates,...(R.enemies||[])];
+  const key=p=>String(p.nick||p.n||"").toLowerCase();
+  const roster=new Map(people.map(p=>[key(p),p]));
+  const reviveEvents=R.events.filter(e=>e.k==="revive");
+  for(const m of mates) for(const [,t,ok] of m.kn||[]){
+    if(ok!==1 || !Number.isFinite(t) || reviveEvents.some(e=>Math.abs(e.t-t)<.15 && String(e.who).toLowerCase()===key(m))) continue;
+    const q=interp(m.tr,t);
+    const e={k:"revive",t,who:m.n,by:"",x:q?.[0],y:q?.[1]};
+    reviveEvents.push(e);R.events.push(e);
+  }
+  R.events.sort((a,b)=>a.t-b.t);
+  const throws=[...(R.throws||[]),...(R.foe_throws||[])].filter(q=>q[4]==="bluezone");
+  const groups=new Map(), unit=R.size_m;
+  const dist=(p,q)=>Math.hypot(p[1]-q[1],p[2]-q[2])*unit;
+  for(const hit of R.bz_hits||[]){
+    const [t,x,y,damage,side,victim,attacker,id]=hit;
+    const p=roster.get(victim);
+    if(p) {
+      // 피격 순간을 보간 경로의 기준점으로 넣어 아이콘과 피해 숫자가 갈라지지 않게 한다.
+      const tr=p.track||p.tr;
+      if(tr?.length && t>=tr[0][0] && t<=tr.at(-1)[0]){
+        const i=tr.findIndex(q=>q[0]>=t);
+        if(tr[i][0]!==t) tr.splice(i,0,[t,x,y]);
+        else if(tr[i][1]!=null){tr[i][1]=x;tr[i][2]=y}
+      }
+    }
+    const near=throws.filter(q=>q[0]<=t && t-q[0]<=18 && dist(q,hit)<=100 &&
+      (!attacker || String(q[3]).toLowerCase()===attacker));
+    const candidates=id ? near.filter(q=>q[11]===id) : near;
+    const th=candidates.length===1?candidates[0]:null;
+    let group=th || (id && attacker ? attacker+"#"+id : null);
+    if(!group){
+      const prev=[...groups.entries()].filter(([,g])=>!g.th && t-g.hits.at(-1)[0]<=1.3 &&
+        t-g.hits[0][0]<13 && g.hits.every(v=>dist(v,hit)<=20));
+      group=prev.length===1?prev[0][0]:Symbol();
+    }
+    if(!groups.has(group))groups.set(group,{th,hits:[]});
+    groups.get(group).hits.push(hit);
+  }
+  for(const q of throws){q[5]=q[1];q[6]=q[2];q[7]=2;q[8]=null}
+  R._bzFields=[]; R._bzMapped=new Set();
+  for(const {th,hits} of groups.values()){
+    const t0=hits[0][0],end=hits.at(-1)[0]+.85;
+    // 동일 투척 피해 표본을 모두 포함하는 중심 후보 중 미피격자와 가장 덜 겹치는 것을 고른다.
+    const mx=hits.reduce((a,q)=>a+q[1],0)/hits.length,my=hits.reduce((a,q)=>a+q[2],0)/hits.length;
+    const local=hits.map(q=>[(q[1]-mx)*unit,(q[2]-my)*unit]);
+    const avoid=[];
+    if(hits.length>1 && hits.length<=100)for(const t of new Set(hits.map(h=>h[0]))){
+      for(const p of people){
+        const tr=p.track||p.tr;
+        if(!tr?.length||t<tr[0][0]||t>tr.at(-1)[0]||p.d!=null&&t>=p.d)continue;
+        const q=interp(tr,t);
+        if(!q || Math.hypot(q[0]-mx,q[1]-my)*unit>22)continue;
+        if(hits.some(h=>Math.abs(h[0]-t)<.65 && (h[5]?h[5]===key(p):Math.hypot(q[0]-h[1],q[1]-h[2])*unit<2)))continue;
+        avoid.push([(q[0]-mx)*unit,(q[1]-my)*unit]);
+      }
+    }
+    let best=null;
+    if(hits.length>1 && hits.length<=100 && end-t0<19){
+      for(let i=-10;i<=10;i++)for(let j=-10;j<=10;j++){
+        const far=Math.max(...local.map(([x,y])=>(x-i)**2+(y-j)**2));
+        if(far>100)continue;
+        const conflicts=avoid.filter(([x,y])=>(x-i)**2+(y-j)**2<=100).length;
+        const cost=conflicts*250+far+i*i+j*j;
+        if(!best||cost<best.cost)best={x:mx+i/unit,y:my+j/unit,cost,conflicts};
+      }
+    }
+    if(th && (best || hits.length===1)){
+      th[5]=best?.x??mx;th[6]=best?.y??my;th[7]=1;th[8]=t0-th[0];
+    }
+    if(best && !best.conflicts && (th || hits.length>=3)){
+      R._bzFields.push({...best,t0,end,hits});
+      for(const hit of hits)R._bzMapped.add(hit);
+    }
+  }
+}
+function rpDrawBzEvidence(ctx,R,X,Y,M,pip){
+  for(const field of R._bzFields||[]){
+    if(rp.t<field.t0||rp.t>field.end) continue;
+    if(!field.hits.some(q=>rp.t>=q[0] && rp.t-q[0]<=1.1 && (!q[4]||rp.foes))) continue;
+    const x=X(field.x),y=Y(field.y),r=10*M;
+    if(r<1)continue;
+    ctx.save();ctx.globalAlpha=.84;
+    fxBlueZone(ctx,x,y,rp.t-field.t0,field.end-field.t0,r/56);
+    ctx.setLineDash([3,4]);ctx.strokeStyle="#c9efff";ctx.lineWidth=1;
+    ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.stroke();ctx.restore();
+    if(!pip && r>=12)rpLabel(ctx,"블루존 · 추정",x,y-r-8,"#9ed9ff",.92);
+  }
+  for(const q of R.bz_hits||[]){
+    const age=rp.t-q[0];if(age<0)break;
+    if(age>.85||(q[4]&&!rp.foes))continue;
+    const x=X(q[1]),y=Y(q[2]);
+    if(!R._bzMapped.has(q)){
+      // 근거가 부족한 경우 가짜 반경 대신 피격 좌표에 작은 전기 표시만 남긴다.
+      ctx.save();ctx.globalAlpha=Math.min(1,(.85-age)*4);
+      ctx.strokeStyle="#6fcaff";ctx.lineWidth=1.6;
+      ctx.beginPath();ctx.moveTo(x-7,y-4);ctx.lineTo(x-10,y+1);ctx.lineTo(x-6,y+1);
+      ctx.lineTo(x-9,y+6);ctx.stroke();ctx.restore();
+      if(!pip && M>1)rpLabel(ctx,"블루존 피해",x,y+24,"#99ddff",Math.min(1,(.85-age)*4));
+    }
+    fxBzHit(ctx,x,y,age,q[3],q[4]);
+  }
+}
+
 function rpSetup(R) {
+  // 구형 리플레이의 상자 파밍·생존자 추측은 재표시하지 않는다.
+  if (!(R.v >= 66)) R.events = R.events.filter(e => !(e.k === "transmit" && e.est));
   rpFixEmergency(R);
   if (!R._kindS) { R._kindS = true; for (const q of R.packages || []) if (q[7] === "c" && !q[8] && !(R.chipcalls || []).length) q[7] = "s"; }  // v126 예전 리플레이: 부른 사람이 없는 작은 보급 = 멀티 보급
   if (!R._mates) { R._mates = (R.enemies || []).filter(e => e.mate); R.enemies = (R.enemies || []).filter(e => !e.mate); }  // v118 랜덤 팀원은 적 목록에서 빼서 따로
@@ -4660,7 +4796,13 @@ function rpSetup(R) {
     for (const q of R.packages || []) if (q[7] === "c" && q[8] && R.players.some(p => p.nick === q[8])) R.events.push({t: q[1], k: "chipdrop", by: q[8], x: q[2], y: q[3]});
     R.events.sort((a, b) => a.t - b.t);
   }
+  rpPrepareEvidence(R);
   rp.pip = null; $("#rpPip")?.classList.remove("on");
+  rp.motion=null; rp.encD=null; rp.heatK=0; rp.zoneK=0; rp.fzHold=null; rp.focusHot=false;
+  const starts = R.players.flatMap(p=>(p.air||[]).filter(a=>a.kind==="start"));
+  rp.landing = Math.min(...R.players.map(p=>p.landed).filter(t=>t>0),...starts.map(a=>a.t1).filter(t=>t>0),Infinity);
+  if(!Number.isFinite(rp.landing)) rp.landing=0;
+  rp.jumpAt = Math.min(rp.landing,...starts.map(a=>a.jump).filter(t=>t>0));
   rp.data = R; rp.names = Object.fromEntries(R.players.map(p => [p.nick, p.name]));
   rp.fights = rpBuildFights(R);
   rp.hazards = rpBuildHazards(R);
@@ -4745,12 +4887,22 @@ function rpPkPlane(R) {  /* v318 일반 보급: 비행기 한 대가 여러 개�
   }
   return R._pkPlane = out;
 }
-function drawRandMate(ctx, x, y, r, down) {  /* v301 I04 랜덤 팀원: 회색 사람 모양 + 금 테두리 (v307 기절하면 우리 팀처럼 회색) */
-  ctx.save(); ctx.beginPath(); ctx.arc(x, y, r + 1.5, 0, Math.PI * 2); ctx.fillStyle = "rgba(0,0,0,.6)"; ctx.fill();
-  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = "#3a3e33"; ctx.fill(); ctx.lineWidth = r * .2; ctx.strokeStyle = down ? "#8C8C82" : "#F2A900"; ctx.stroke();
-  ctx.save(); ctx.beginPath(); ctx.arc(x, y, r - ctx.lineWidth / 2, 0, Math.PI * 2); ctx.clip(); ctx.fillStyle = down ? "#9a9a90" : "#d9d4c0";
-  ctx.beginPath(); ctx.arc(x, y - r * .3, r * .34, 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.ellipse(x, y + r * .7, r * .6, r * .5, 0, Math.PI, 0); ctx.fill(); ctx.restore(); ctx.restore();
+function drawRandMate(c,x,y,r,down) {
+  c.save(); c.translate(x,y); c.scale(r/12,r/12);
+  const disc=(radius,color)=>{c.beginPath();c.arc(0,0,radius,0,Math.PI*2);c.fillStyle=color;c.fill()};
+  const gold=c.createLinearGradient(-6,-12,5,12);
+  gold.addColorStop(0,"#fff7c7");gold.addColorStop(.44,"#ffc658");gold.addColorStop(1,"#af6817");
+  c.shadowColor="#000b";c.shadowBlur=4;disc(14,"#131920");c.shadowBlur=0;
+  disc(12.7,down?"#ff856a":gold);disc(10.6,"#09151e");
+  const bg=c.createLinearGradient(0,-10,0,10);bg.addColorStop(0,"#405563");bg.addColorStop(1,"#15202f");disc(9.5,bg);
+  c.fillStyle=down?"#ff9c83":"#fff5cf";
+  if(down){c.fillRect(-6,-2,12,4);c.fillRect(-2,-6,4,12)}
+  else {
+    const shape=new Path2D("M-6 1V-1Q-6-7 0-7Q6-7 6-1V1L4 2V4H2V1H-2V4H-4V2Z M-7 5L-3 4L0 6L3 4L7 5Q0 12-7 5");
+    c.fill(shape);c.fillStyle="#142632";c.fillRect(-4.8,-2.5,9.6,2.8);
+    c.fillStyle="#86deed";c.fillRect(-4,-2,4,1);
+  }
+  c.restore();
 }
 function rpStartLoop() {
   cancelAnimationFrame(rp.raf);
@@ -4876,10 +5028,9 @@ async function openReplay(id) {
   if ($("#replay").classList.contains("hidden")) return;
   { const g = [...(current?.result?.games || []), ...(current?.result?.side_games || [])].find(x => x.id === id); if (g) { R._dayDmg = Object.fromEntries(g.players.map(q => [q.nick, q.damage])); R._dayKills = Object.fromEntries(g.players.map(q => [q.nick, q.kills])); } }  // v103 킬도 공식 기록 (경기 목록 MVP와 같게)  // 예전 리플레이: 결과표 딜량은 그날 기록에서
   rpSetup(R);
-  const firstLand = Math.min(...R.players.map(p => p.landed ?? 0));
-  rp.t = Math.max(0, firstLand - 6); rp.cam = {x: .5, y: .5, s: 1}; rp.follow = true; rp.uz = 1;
+  rp.t = 0; rp.cam = {x: .5, y: .5, s: 1}; rp.follow = true; rp.uz = 1;
   rp.seen = R.events.filter(e => e.t <= rp.t).length; renderFeed();
-  rp.speed = 10;  // v262 열 때마다 자동 배속부터
+  rp.speed = 10; rp.curSpeed = 6;  // v262 열 때마다 자동 배속부터
   rp.playing = true; paintRpButtons();
   $("#rpLoading").classList.add("hidden");
   rpStartLoop();
@@ -5089,6 +5240,7 @@ function feedLine(e) {
   if (e.k === "knock") return `<div><time>${mmss(e.t)}</time><b style="color:${c}">${esc(rpName(e.by))}</b> 기절시킴 ${foeTn(e.who)}${esc(e.who)} <small>${esc(wd)}</small>${kcw}</div>`;
   if (e.k === "died") return `<div class="bad"><time>${mmss(e.t)}</time><b>${esc(rpName(e.who))}</b> 사망, ${foeTn(e.by)}${esc(e.by)} <small>${esc(wd)}</small>${kcb}</div>`;
   if (e.k === "downed") return `<div class="bad"><time>${mmss(e.t)}</time><b>${esc(rpName(e.who))}</b> 기절당함, ${foeTn(e.by)}${esc(e.by)} <small>${esc(wd)}</small>${kcb}</div>`;  // v262 기절당한 무기도
+  if (e.k === "revive" && !e.by) return `<div class="good"><time>${mmss(e.t)}</time>${esc(e.who)} 소생</div>`;
   if (e.k === "revive") return `<div class="good"><time>${mmss(e.t)}</time><b>${esc(rpName(e.by))}</b> → ${esc(rpName(e.who))} 소생</div>`;
   if (e.k === "recall") return `<div class="good"><time>${mmss(e.t)}</time><b>${esc(rpName(e.who))}</b> 블루칩 복귀 착지</div>`;
   if (e.k === "board") return `<div class="good"><time>${mmss(e.t)}</time><b>${esc(rpName(e.who))}</b> 블루칩 헬기 탑승</div>`;
@@ -5115,17 +5267,18 @@ function rpEvents(now) {
   if (idx > rp.seen) {
     const fresh = E.slice(rp.seen, idx);
     fresh.forEach(e => rp.flashes.push({e, until: now + 1600}));
-    if (rp.playing && fresh.length <= 3) {
+    const saved = fresh.find(e=>e.k==="revive" && e.t>=(rp.frameStart??-Infinity));
+    if (rp.playing && !rp.dragging && (fresh.length <= 3 || saved) && (saved || fresh.at(-1).t >= (rp.frameStart??-Infinity))) {
       const snd = rp.sndOn ? sfx : SFX_MUTE;  // 리플레이 효과음을 끄면 알림 소리도 끔
-      if (rp.sndOn && ["kill", "knock", "downed", "died", "revive"].includes(fresh[fresh.length - 1].k)) rpDuck();
-      const e = fresh[fresh.length - 1];
+      const e = saved || fresh[fresh.length - 1];
+      if (rp.sndOn && ["kill", "knock", "downed", "died", "revive"].includes(e.k)) rpDuck();
       if (audio && rp.sndOn) SFX_DEST = rpAlertBus();
       try {
       if (e.k === "kill") { rpToast(`${rpName(e.by)} 처치! ${e.w}${e.d ? ", " + e.d + "m" : ""}`); snd.kill(); }
       else if (e.k === "knock") { rpToast(`${rpName(e.by)} 기절시킴! ${e.w || ""}${e.d ? ", " + e.d + "m" : ""}`); snd.knock(); }
       else if (e.k === "downed") { rpToast(`${rpName(e.who)} 기절당함${e.w ? " ← " + e.w : ""}${e.d ? ", " + e.d + "m" : ""}`, true); snd.knock(true); }
       else if (e.k === "died") { rpToast(`${rpName(e.who)} 사망`, true); snd.death(); }
-      else if (e.k === "revive") { rpToast(`${rpName(e.by)}이(가) ${rpName(e.who)} 살림!`); snd.revive(); }
+      else if (e.k === "revive") { rpToast(e.by ? `${rpName(e.by)} → ${rpName(e.who)} 소생!` : `${rpName(e.who)} 소생!`); snd.revive(); }
       else if (e.k === "empick") rpToast(`${rpName(e.by)} 비상호출!`);
       else if (e.k === "board") rpToast(`${rpName(e.who)} 블루칩 헬기 탑승!`);
       else if (e.k === "loot") rpToast(`${rpName(e.who)} 보급 획득!`);
@@ -5412,7 +5565,7 @@ function rpMini(now) {  // 미니맵: 맵 전체 + 자기장 + 방해 요소 + �
   if (c.width !== Math.round(W * dpr)) { c.width = c.height = Math.round(W * dpr); }
   const x = c.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, W);
   const P = v => v * W;
-  if (rp.img) { x.globalAlpha = .9; { const sh = mapShift(R.map); x.drawImage(rp.img, sh[0] * W, sh[1] * W, W, W); } x.globalAlpha = 1; x.fillStyle = "rgba(10,12,8,.18)"; x.fillRect(0, 0, W, W); }
+  if (rp.img) { x.globalAlpha = .9; { const m = mapSpan(R.map, W); x.drawImage(rp.img, 0, 0, m, m); } x.globalAlpha = 1; x.fillStyle = "rgba(10,12,8,.18)"; x.fillRect(0, 0, W, W); }
   const z = zoneAt(rp.t);
   if (z && z.sr > 0) { x.beginPath(); x.rect(0, 0, W, W); x.arc(P(z.sx), P(z.sy), P(z.sr), 0, Math.PI * 2, true); x.fillStyle = "rgba(40,90,220,.32)"; x.fill("evenodd");
     x.beginPath(); x.arc(P(z.sx), P(z.sy), P(z.sr), 0, Math.PI * 2); x.strokeStyle = "#9FC8FF"; x.lineWidth = 1.4; x.stroke(); }
@@ -5522,10 +5675,10 @@ function rpSceneTier(g, t) {  // 장면 등급: 3 = 킬, 2 = 기절, 1 = 사격�
   }
   return tier;
 }
-function rpSceneScore(g, t) {  // 장면 중요도: 등급(킬 > 기절 > 교전)이 먼저, 같은 등급이면 우리가 때리고 쓰러뜨리는 쪽이 높음
+function rpSceneScore(g, t, tier) {  // 장면 중요도: 등급(킬 > 기절 > 교전)이 먼저, 같은 등급이면 우리가 때리고 쓰러뜨리는 쪽이 높음
   const R = rp.data, lim = 150 / R.size_m, qs = g.map(m => m.q), near = (x, y) => x != null && qs.some(q => Math.hypot(q[0] - x, q[1] - y) < lim);
   const nicks = new Set(g.map(m => m.p.nick));
-  let sc = rpSceneTier(g, t) * 100;
+  let sc = tier * 100;
   for (const h of R.hits || []) {
     if (h[0] < t - 8 || h[0] > t + 2) continue;
     if (h[6] === 0 && near(h[1], h[2])) sc += 3;        // 우리가 맞힘
@@ -5538,69 +5691,90 @@ function rpSceneScore(g, t) {  // 장면 중요도: 등급(킬 > 기절 > 교전
   }
   return sc + g.length * .5;
 }
-function rpUpdatePip(now, dt) {
-  const C = rpCfg(), R = rp.data, P = rp.pip || (rp.pip = {on: false, want: 0, leave: 0, since: 0, swapAt: 0, main: [], sub: [], cam: null});
-  const allow = C.pip && rpAuto() && !rp.reel;
-  const G = allow ? rpGroupsAt(rp.t) : [];
-  const off = () => { P.on = false; P.want = 0; P.leave = 0; };
-  if (Math.abs(rp.t - (P.lastT ?? rp.t)) > 6) { off(); P.main = []; P.sub = []; }  // 장면을 크게 건너뛰면 새로 판단
-  P.lastT = rp.t;
-  const aliveN = list => list.some(n => R.players.some(p => p.nick === n && statusAt(p, rp.t) !== "dead"));
-  if (P.on && P.main.length && !aliveN(P.main) && aliveN(P.sub)) {  // 메인 화면 팀원이 모두 죽음 → 보조 화면을 그대로 메인으로 (줌 그대로 이어서)
-    if (P.cam) rp.cam = {...P.cam};
-    [P.main, P.sub] = [P.sub, []]; P.swapAt = now; off(); P.cam = null; rpWipe();
+function rpUpdatePip(now,dt) {
+  const C=rpCfg(), R=rp.data, V=rp.proj, cv=$("#rpCanvas"), el=$("#rpPip");
+  const off=()=>{rp.pip=null; el.classList.remove("on")};
+  if(!C.pip || !rpAuto() || rp.reel || rp.kc || rp.dragging || !V ||
+      !cv.clientWidth || !cv.clientHeight) return off();
+  // 화면 좌표는 메인 캔버스와 같은 CSS 픽셀 단위. 확대율·종횡비·화면 흔들림을 포함.
+  const groups=rpGroupsAt(rp.t);
+  for(const m of R._mates||[]){
+    if(!m.tr?.length || rp.t<m.tr[0][0] || foeDead(m,rp.t,true))continue;
+    const q=interp(m.tr,rp.t);
+    if(q)groups.push([{p:{nick:m.n,slot:-1,guest:true},q}]);
   }
-  if (G.length < 2 && P.on && P.cam) {  // v101 보조 화면이 꺼지기 전 몇 초 동안 멈춘 그림이 되지 않게: 보조 쪽 팀원을 계속 따라감
-    const qs = P.sub.map(n => R.players.find(p => p.nick === n)).filter(p => p && statusAt(p, rp.t) !== "dead").map(p => posAt(p, rp.t)).filter(Boolean);
-    if (qs.length) { const xs = qs.map(q => q[0]), ys = qs.map(q => q[1]), tx = (Math.min(...xs) + Math.max(...xs)) / 2, ty = (Math.min(...ys) + Math.max(...ys)) / 2, k = Math.min(1, dt * 2.4);
-      P.cam.x += (tx - P.cam.x) * k; P.cam.y += (ty - P.cam.y) * k; }
+  const inside=[], outside=[];
+  for(const {p,q} of groups.flat()){
+    const [x,y]=rp.dispPos?.[p.nick] || [V.X(q[0]),V.Y(q[1])];
+    const px=x+(V.shake?.[0]||0), py=y+(V.shake?.[1]||0), r=rp.dispR?.[p.nick]||13;
+    const out=px+r<0 || px-r>V.W || py+r<0 || py-r>V.H;
+    (out?outside:inside).push({p,q});
   }
-  if (P.cam && !(isFinite(P.cam.x) && isFinite(P.cam.y) && isFinite(P.cam.s))) P.cam = null;  // 계산이 깨지면 새로
-  if (G.length < 2) {
-    if (P.on && !(P.sub.length && P.sub.some(n => R.players.some(p => p.nick === n && statusAt(p, rp.t) !== "dead")))) off();  // 보조 쪽이 모두 죽음 → 바로 끔
-    else if (P.on) { P.leave = P.leave || now; if (now - P.leave > C.pip_close_s * 1000 && now - P.since > C.pip_min_s * 1000) off(); }
-    else off();
-  } else {
-    // 지난번 메인·보조와 겹치는 무리를 이어서 씀 (무리가 같으면 순서를 함부로 바꾸지 않음)
-    const overlap = (g, list) => g.filter(m => list.includes(m.p.nick)).length;
-    // v137 인원이 많은 쪽이 메인, 적은 쪽이 PIP(보조)로 고정 — 장면 점수로 이리저리 바꾸지 않음 (같은 인원이면 지난번 배치 유지)
-    const ord = [...G].sort((a, b) => rpSceneTier(b, rp.t) - rpSceneTier(a, rp.t) || b.length - a.length || overlap(b, P.main) - overlap(a, P.main) || rpSceneScore(b, rp.t) - rpSceneScore(a, rp.t));  // v158 킬 > 기절 > 교전 장면이 먼저 메인, 같으면 인원 많은 쪽
-    let main = ord[0];
-    let sub = G.filter(g => g !== main).sort((a, b) => overlap(b, P.sub) - overlap(a, P.sub) || a.length - b.length || rpSceneScore(b, rp.t) - rpSceneScore(a, rp.t))[0];
-    if (P.on && P.cam && P.main.length && overlap(main, P.main) === 0 && overlap(main, P.sub) > 0 && now - P.swapAt > (rpSceneTier(main, rp.t) > rpSceneTier(G.find(g => overlap(g, P.main) > 0) || main, rp.t) ? 1500 : 8000)) { /* v158 더 중요한 장면이면 1.5초 만에 */ const c = {...rp.cam}; rp.cam = {...P.cam}; P.cam = c; P.swapAt = now; rpWipe(); }  // 인원이 바뀌어 메인이 바뀔 때만 (8초에 한 번까지)
-    else if (P.on && P.main.length && overlap(main, P.main) === 0 && overlap(main, P.sub) > 0) { main = G.find(g => overlap(g, P.main) > 0) || main; sub = G.filter(g => g !== main)[0]; }
-    const gap = Math.min(...main.flatMap(a => sub.map(b => Math.hypot(a.q[0] - b.q[0], a.q[1] - b.q[1])))) * R.size_m;
-    if (!P.on) {
-      if (gap > C.pip_split_m) { P.want = P.want || now; if (now - P.want > C.pip_open_s * 1000) { P.on = true; P.since = now; P.swapAt = now; P.cam = null; } } else P.want = 0;
-    } else if (gap < C.pip_join_m) {
-      P.leave = P.leave || now;
-      if (now - P.leave > C.pip_close_s * 1000 && now - P.since > C.pip_min_s * 1000) off();
-    } else P.leave = 0;
-    P.main = main.map(m => m.p.nick); P.sub = sub.map(m => m.p.nick);
-    if (P.on) {  // 보조 카메라: 그 무리 + 근처 교전 지점을 담음
-      const pts = rpFightPts(rp.t);
-      const near = pts.filter(q => sub.some(m => Math.hypot(q.x - m.q[0], q.y - m.q[1]) < 250 / R.size_m)).map(q => [q.x, q.y]);
-      const all = [...sub.map(m => m.q), ...near], xs = all.map(q => q[0]), ys = all.map(q => q[1]);
-      const ts = Math.min(.35, Math.max(220 / R.size_m, Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) * 1.7));
-      const tx = (Math.min(...xs) + Math.max(...xs)) / 2, ty = (Math.min(...ys) + Math.max(...ys)) / 2;
-      if (!P.cam) P.cam = {x: tx, y: ty, s: ts};
-      const k = Math.min(1, dt * 2.4); P.cam.s += (ts - P.cam.s) * k; P.cam.x += (tx - P.cam.x) * k; P.cam.y += (ty - P.cam.y) * k;
-      const h = P.cam.s / 2; P.cam.x = Math.min(1 - h, Math.max(h, P.cam.x)); P.cam.y = Math.min(1 - h, Math.max(h, P.cam.y));
-    }
+  if(!outside.length || !inside.some(m=>!m.p.guest)) return off();
+  const key=outside.map(m=>m.p.nick).sort().join("/");
+  let P=rp.pip;
+  if(!P || P.key!==key || rp.t<P.at || rp.t-P.at>Math.max(6,dt*rp.curSpeed+1)) {
+    P=rp.pip={key,want:now,on:false,main:[],sub:[],cam:null};
+    el.classList.remove("on");
   }
-  $("#rpPip").classList.toggle("on", !!P.on);
+  P.at=rp.t;
+  if(!P.on && now-P.want<425) return;
+  P.on=true; P.main=inside.filter(m=>!m.p.guest).map(m=>m.p.nick); P.sub=outside.map(m=>m.p.nick);
+  const tier=rpSceneTier(outside,rp.t);
+  P.sideTier=tier;
+  // 화면 밖에서만 교전이 계속되면 주 카메라가 천천히 합류한다.
+  if(tier>rpSceneTier(inside,rp.t)){
+    P.hotSince ??= now;
+    if(now-P.hotSince>1200 && outside.some(m=>!m.p.guest)) P.main=outside.filter(m=>!m.p.guest).map(m=>m.p.nick);
+  }else P.hotSince=null;
+  const points=outside.map(m=>m.q);
+  for(const q of rpFightPts(rp.t)){
+    if(outside.some(m=>Math.hypot(q.x-m.q[0],q.y-m.q[1])*R.size_m<180))points.push([q.x,q.y]);
+  }
+  const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
+  const x=(Math.min(...xs)+Math.max(...xs))/2, y=(Math.min(...ys)+Math.max(...ys))/2;
+  const span=Math.min(1,Math.max((tier?155:240)/R.size_m,
+    (Math.max(...xs)-Math.min(...xs))*1.35,(Math.max(...ys)-Math.min(...ys))*1.5));
+  if(!P.cam) P.cam={x,y,s:span};
+  else rpGlide(P.cam,x,y,span,dt,!!tier,true);
+  el.classList.add("on");rpGroupStrips();
 }
 function rpGroupStrips() {  // 각 화면의 팀원 번호·상태
   const P = rp.pip, on = !!(P && P.on);
-  const chip = nick => { const p = rp.data.players.find(x => x.nick === nick); if (!p) return "";
-    const st = statusAt(p, rp.t), txt = rpStatusText(p, rp.t);
-    return `<span class="${st === "down" ? "down" : txt === "교전 중" ? "fight" : ""}"><i style="background:${RP_COLORS[p.slot % 4]}">${p.slot + 1}</i>${esc(p.name)} <small>${txt}</small></span>`; };
-  $("#rpGrpMain").classList.remove("on"); $("#rpGrpSub").classList.remove("on"); return;  // 화면 위 안내 문구(메인·보조 팀원 표시)는 없앰
-  if (on) { $("#rpGrpMain").innerHTML = `<b>메인</b>${P.main.map(chip).join("")}`; $("#rpGrpSub").innerHTML = `<b>보조</b>${P.sub.map(chip).join("")}`; }
+  const el = $("#rpGrpSub");
+  el.classList.toggle("on", on);
+  if (!on) return;
+  const names = P.sub.map(n => rp.data.players.find(p => p.nick === n)?.name || n);
+  const text = (P.sideTier ? "교전  ·  " : "") + names.join(" / ");
+  if (el.textContent !== text) el.textContent = text;
+  el.classList.toggle("hot", !!P.sideTier);
 }
 function rpClampCam() {
   const h = rp.cam.s / 2;
   rp.cam.x = Math.min(1 - h, Math.max(h, rp.cam.x)); rp.cam.y = Math.min(1 - h, Math.max(h, rp.cam.y));
+}
+// 실제 프레임 시간 기준 속도 제한. 줌은 지도 거리 대신 배율의 로그로 보간한다.
+const rpMotion = new WeakMap();
+function rpGlide(cam,x,y,s,dt,hot,mini=false) {
+  if (!(dt>0) || !Number.isFinite(x+y+s) || s<=0) return;
+  dt=Math.min(dt,.06);
+  let v=rpMotion.get(cam);
+  if(!v){v={x:0,y:0,z:0};rpMotion.set(cam,v)}
+  const dx=x-cam.x, dy=y-cam.y, dist=Math.hypot(dx,dy), span=cam.s;
+  const travel=dist/span;
+  const desired=Math.min(1,Math.max(s,dist*1.8, hot ? .85*s+dist*1.35 : 0));
+  const dz=Math.log(desired/span);
+  const ramp=1-Math.exp(-dt*(hot?10:7));
+  const rate=dz>0 ? (travel>.55?1.45:1.06) : (hot?1.12:.82);
+  const vz=Math.sign(dz)*Math.min(rate,Math.max(0,Math.abs(dz)-.018)*(hot?3.5:2.7));
+  v.z+=(vz-v.z)*ramp;
+  cam.s=Math.min(1,span*Math.exp(v.z*dt));
+  const speed=Math.min(mini?1.32:hot?1.03:.85,Math.max(0,travel-.012)*(hot?4.4:3.2));
+  const scale=speed*span/Math.max(dist,1e-9);
+  v.x+=(dx*scale-v.x)*ramp; v.y+=(dy*scale-v.y)*ramp;
+  const limit=Math.min(1,span*(mini?1.32:1.03)/Math.max(1e-9,Math.hypot(v.x,v.y)));
+  cam.x+=v.x*dt*limit; cam.y+=v.y*dt*limit;
+  if(!mini) rp.motion={travel,zoom:Math.abs(dz)};
 }
 function rpCamera(dt) {
   const R = rp.data;
@@ -5611,9 +5785,9 @@ function rpCamera(dt) {
     const tx = (Math.min(...xs) + Math.max(...xs)) / 2, ty = (Math.min(...ys) + Math.max(...ys)) / 2, k = Math.min(1, dt * 3);
     rp.cam.s += (ts - rp.cam.s) * k; rp.cam.x += (tx - rp.cam.x) * k; rp.cam.y += (ty - rp.cam.y) * k; rpClampCam(); return;
   }
-  if (rp.manual) { rpClampCam(); return; }  // 마우스로 직접 움직이는 중
-  let tx = rp.cam.x, ty = rp.cam.y, ts = rp.cam.s, aimed = false;  // 따라갈 사람이 없을 땐 지금 화면 그대로 (갑자기 전체 지도로 줌아웃하지 않게)
-  const split = rp.pip && rp.pip.on, inMain = p => !split || rp.pip.main.includes(p.nick);  // 분할 화면: 메인 화면은 메인 무리만
+  if (rp.manual) { rpMotion.delete(rp.cam); rp.motion=null; rpClampCam(); return; }  // 마우스로 직접 움직이는 중
+  let tx = rp.cam.x, ty = rp.cam.y, ts = rp.cam.s, aimed = false, fightBounds = null;  // 따라갈 사람이 없을 땐 지금 화면 그대로 (갑자기 전체 지도로 줌아웃하지 않게)
+  const split = rp.pip && rp.pip.on && rpAuto() && !rp.reel, inMain = p => !split || rp.pip.main.includes(p.nick);  // 분할 화면: 메인 화면은 메인 무리만
   const mainPos = split ? R.players.filter(inMain).map(p => curPos(p, rp.t)).filter(Boolean) : [];
   // 교전 확대: 총소리가 나는 중이거나, 마지막 총격 6초 안 / 다음 총격 3초 전부터. 그 밖(교전이 식은 틈)은 넓게 따라가기
   const fzRaw = rp.focus && rp.focus.pts && (rp.focusHot || rp.focus.pts.some(q => q.t >= rp.t - 6 && q.t <= rp.t + 3 + rpCfg().fight_pre));
@@ -5624,11 +5798,27 @@ function rpCamera(dt) {
   if (rp.follow && rp.cine && fz) {  // 교전 장면으로 확대: 지금 앞뒤 몇 초의 총격·피격 지점을 화면에 담음
     const f = rp.focus;
     let near = f.pts.filter(q => q.t >= rp.t - 5 && q.t <= rp.t + 3);
-    if (split) near = near.filter(q => mainPos.some(m => Math.hypot(q.x - m[0], q.y - m[1]) < 300 / R.size_m));
+    if (split) near = near.filter(q => mainPos.some(m =>
+      Math.hypot(q.x - m[0], q.y - m[1]) < 300 / R.size_m ||
+      (q.ax != null && Math.hypot(q.ax - m[0], q.ay - m[1]) < 180 / R.size_m)));
     if (!near.length && split && mainPos.length) near = mainPos.map(m => ({x: m[0], y: m[1]}));
     if (!near.length) near = [f.pts.reduce((a, q) => Math.abs(q.t - rp.t) < Math.abs(a.t - rp.t) ? q : a)];
     const pts = [];
     for (const q of near) { pts.push([q.x, q.y]); if (q.ax != null && Math.hypot(q.ax - q.x, q.ay - q.y) < .06) pts.push([q.ax, q.ay]); }
+    // 추정 조준점만 멀리 찍힌 경우에도 실제 사수와 표적을 함께 담는다.
+    if (!rp.reel) {
+      const shooters=new Set(near.map(q=>q.who).filter(Boolean));
+      const team=R.players.filter(p=>inMain(p) && statusAt(p,rp.t)!=="dead");
+      const live=team.map(p=>({p,q:curPos(p,rp.t)})).filter(m=>m.q);
+      const anchors=live.filter(m=>shooters.has(m.p.nick));
+      if (anchors.length) pts.push(...anchors.map(m=>m.q));
+      else if (live.length && pts.length) {
+        const best=live.reduce((a,b)=>Math.hypot(b.q[0]-pts[0][0],b.q[1]-pts[0][1])<
+          Math.hypot(a.q[0]-pts[0][0],a.q[1]-pts[0][1]) ? b : a);
+        pts.push(best.q);
+      }
+    }
+    fightBounds = pts.slice();
     for (const pl of R.players) {  // 근처에 있는 우리 팀도 함께
       const pp = statusAt(pl, rp.t) !== "dead" && inMain(pl) && curPos(pl, rp.t);
       if (pp && pts.some(q => Math.hypot(pp[0] - q[0], pp[1] - q[1]) < .04)) pts.push(pp);
@@ -5706,16 +5896,29 @@ function rpCamera(dt) {
     const cv = $("#rpCanvas"), small = cv && Math.min(cv.clientWidth, cv.clientHeight) < 560;
     if (small) ts = Math.max(Math.min(ts, 110 / R.size_m), ts * .5);  // v88 .62 → .5 (약 24% 더 가까이), 최소 범위 110m (주변 흐름은 보이게)
   }
-  // 멀리 떨어진 곳으로 넘어갈 때(다른 무리·장면): 길게 미끄러지지 않고 짧은 흐림과 함께 바로 넘어감
-  const nowMs = performance.now();
-  if (Math.hypot(tx - rp.cam.x, ty - rp.cam.y) > Math.max(rp.cam.s, ts) * 1.3 && nowMs - (rp.cutAt || 0) > 1500) {
-    rp.cutAt = nowMs; rpWipe();
-    const target = {x: tx, y: ty, s: Math.max(ts, rp.cam.s * .8)};
-    setTimeout(() => { if (!rp.manual) { rp.cam = {...target}; rpClampCam(); } }, 150);
+  // 모바일 확대 후에도 교전 양쪽을 화면 안에 유지한다.
+  if (fightBounds && fightBounds.length && !rp.reel) {
+    const cv = $("#rpCanvas"), w = cv.clientWidth || 1, h = cv.clientHeight || 1;
+    const short = Math.min(w,h);
+    for (const q of fightBounds) ts = Math.min(1, Math.max(ts,
+      2.45 * short * Math.max(Math.abs(q[0]-tx)/w, Math.abs(q[1]-ty)/h)));
   }
-  const k = Math.min(1, dt * 2.4), ks = Math.min(1, dt * (fz ? 2.4 : 1.1));  // 따라가기 줌은 더 부드럽게
+  const observer = rpAuto() && !rp.reel;
+  if (!observer) { rpMotion.delete(rp.cam); rp.motion=null; }
+  if (observer && rp.t < rp.landing && !fz) {
+    // 먼저 비행 경로를 보여 주고 강하하면서 착지할 지역을 잡는다.
+    const begin=Math.max(0,rp.jumpAt-12);
+    const u=Math.min(1,Math.max(0,(rp.t-begin)/Math.max(1,rp.landing-begin)));
+    const blend=u*u*(3-2*u);
+    tx=.5+(tx-.5)*blend; ty=.5+(ty-.5)*blend; ts=1+(ts-1)*blend;
+  }
+  const k=-Math.expm1(-dt*3),ks=-Math.expm1(-dt*2);
   if (rp.reel) ts *= .72;  /* v170 오늘의 명장면은 기본으로 조금 더 확대 */
   if (rp.uz && rp.uz !== 1) ts = Math.min(1, Math.max(Math.min(1, 120 / R.size_m), ts * rp.uz));  /* v290 자동 카메라 위에 내가 고른 확대 배율 */
+  if (observer) {
+    rpGlide(rp.cam,tx,ty,ts,dt,!!fz);
+    rpClampCam(); return;
+  }
   rp.cam.s += (ts - rp.cam.s) * ks; rp.cam.x += (tx - rp.cam.x) * k; rp.cam.y += (ty - rp.cam.y) * k;
   rpClampCam();
 }
@@ -5729,8 +5932,8 @@ function rpDraw(dt, now, view) {
   const X = v => (v - cam.x) * S + W / 2, Y = v => (v - cam.y) * S + H / 2;
   if (!pip) rp.proj = {X, Y, W, H};  // 효과음 위치(좌우·거리) 계산용
   ctx.fillStyle = "#14170F"; ctx.fillRect(0, 0, W, H);
-  const shk = pip ? null : rpShake(R, X, Y, W, H, cam); if (shk) ctx.translate(shk[0], shk[1]);  // 폭발 흔들림: 지도와 그림 전체를 흔듦
-  if (rp.img) { ctx.imageSmoothingQuality = "high"; { const sh = mapShift(R.map); ctx.drawImage(rp.img, X(0) + sh[0] * S, Y(0) + sh[1] * S, S, S); } drawMapTiles(ctx, R.map, X, Y, S, W, H, dpr, rp.img, now); }
+  const shk = pip ? null : rpShake(R, X, Y, W, H, cam); if (!pip) rp.proj.shake=shk; if (shk) ctx.translate(shk[0], shk[1]);  // 폭발 흔들림: 지도와 그림 전체를 흔듦
+  if (rp.img) { ctx.imageSmoothingQuality = "high"; { const m = mapSpan(R.map, S); ctx.drawImage(rp.img, X(0), Y(0), m, m); } drawMapTiles(ctx, R.map, X, Y, S, W, H, dpr, rp.img, now); }
   else {
     ctx.fillStyle = "#2B3022"; ctx.fillRect(X(0), Y(0), S, S);
     ctx.strokeStyle = "rgba(183,179,156,.14)"; ctx.lineWidth = 1;
@@ -5756,7 +5959,7 @@ function rpDraw(dt, now, view) {
   for (const h of hzNow) {
     const cx = X(h.x), cy = Y(h.y), rr = h.r * S;
     if (h.kind === "sand") rpSandZone(ctx, cx, cy, rr, now, h, pip);
-    else if (h.kind === "emp") rpEmpZone(ctx, cx, cy, rr, now, h);
+    else if (h.kind === "emp") rpEmpZone(ctx, cx, cy, rr, now, h, pip);
     else if (h.kind === "snow") rpSnowZone(ctx, cx, cy, rr, now, h, pip);
     else rpRedZone(ctx, cx, cy, rr, now, pip, h);
   }
@@ -5944,13 +6147,35 @@ function rpDraw(dt, now, view) {
   }
   // 투척: 실제 궤적(포물선)으로 날아가 떨어진 뒤 종류별 효과
   const allThrows = [...(R.throws || []).map(q => [q, 0]), ...(rp.foes ? (R.foe_throws || []).map(q => [q, 1]) : [])];  // 적이 우리 쪽으로 던진 것도
-  const bzActive = [];  // 지금 켜져 있는 블루존 수류탄 (감전 사슬의 시작점)
+
   allThrows.forEach(([[tt, tx, ty, who, kind, ix, iy, est, boomAt, ftm, bzL], foe], idx) => {
     const tcol = foe ? teamColor(ftm || 0) : "#F2A900";  // 아이템 테두리 = 던진 팀 색
-    const {FLY, fuse} = throwTiming(kind, boomAt);  // 실제로 터진 시각에 맞춰 날아감 (요리한 수류탄은 빨리), C4 타이머
+    const {FLY, fuse, wait} = throwTiming(kind, boomAt);  // 실제로 터진 시각에 맞춰 날아감 (요리한 수류탄은 빨리), C4 타이머
     const life = {grenade: 6.5, sticky: 6.5, c4: fuse + 6.5, molotov: 10, smoke: 28, m79: 28, flash: 7, bluezone: Math.max(10.5, (bzL || 0) + 4)}[kind] || 6;  /* v287 블루존: 마지막으로 피해를 준 때까지 + 사라지는 시간 */
-    const age = rp.t - tt; if (age < 0 || age > FLY + life) return;
-    const x1 = X(tx), y1 = Y(ty), x2 = X(ix), y2 = Y(iy), dist = Math.hypot(x2 - x1, y2 - y1), arc = Math.min(60, dist * .35 + 8);
+    const age = rp.t - tt; if (age < 0 || age > FLY + wait + life) return;
+    const x1 = X(tx), y1 = Y(ty), x2 = X(ix), y2 = Y(iy), dist = Math.hypot(x2 - x1, y2 - y1), arc = Math.min(23, dist * .16);
+    // 피해 좌표만 있으면 병이 깨진 자리와 불길 지속 시간을 단정할 수 없다.
+    if(kind==="molotov" && est===1){
+      if(age<1.1) drawBadge(ctx,kind,x1,y1-16,22,0,tcol);
+      const dt=age-boomAt;
+      if(dt>=0 && dt<1.8){
+        drawBadge(ctx,kind,x2,y2,23,0,tcol);
+        if(!pip) rpLabel(ctx,"첫 화염 피해 · 착화점 미확인",x2,y2-24,"#ffbc84",Math.min(1,(1.8-dt)*3));
+      }
+      return;
+    }
+    if(est===2 && ["bluezone","grenade","molotov","smoke"].includes(kind)){
+      if(age<1.25){
+        drawBadge(ctx,kind,x1,y1-16,22,0,tcol);
+        if(!pip && kind!=="bluezone") rpLabel(ctx,({grenade:"수류탄",molotov:"화염병",smoke:"연막탄"})[kind]+" 투척 · 착지 미확인",x1,y1-34,tcol,Math.min(1,(1.25-age)*4));
+      }
+      return;
+    }
+    if(age < FLY && !foe) {
+      ctx.save();ctx.strokeStyle="#ffda85";ctx.lineWidth=1;
+      ctx.beginPath();ctx.arc(x1,y1,4,0,Math.PI*2);ctx.stroke();
+      ctx.setLineDash([3,4]);ctx.globalAlpha=.7;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.restore();
+    }
     const rnd = k => ((Math.sin((idx + 1) * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1;
     if (kind === "m79") {  // v143 연막 권총(M79): 낮게 쭉 날아가는 탄 + 하얀 꼬리 → 떨어지면 '퍽' 퍼지는 연막 (던진 연막과 구분되게 청회색 연막 + 'M79 연막' 표시)
       const F = .7;
@@ -5993,7 +6218,7 @@ function rpDraw(dt, now, view) {
       return;
     }
     if (kind === "grenade" || kind === "sticky") {  // 수류탄 (GR-01): 하얀 섬광 → 불덩이 → 흙먼지 고리 → 파편 → 충격파 → 연기 → 그을음·불씨
-      const t0 = kind === "grenade" ? .5 : .3;
+      const t0 = wait;
       if (te < t0) { drawBadge(ctx, kind, x2, y2, 30, 0, tcol); return; }
       fxGrenade(ctx, x2, y2, te - t0, fxS(M, .36, .95), seed);
     } else if (kind === "molotov") {  // 화염병 (MO-01): 울퉁불퉁 번지는 불길 + 날름거리는 불꽃 혀 + 불씨 + 연기
@@ -6014,24 +6239,12 @@ function rpDraw(dt, now, view) {
         if (b.en && !rp.foes) continue;
         fxBlind(ctx, X(q[0]), Y(q[1]), e, b.dur, b.p ? 16 : (cam.s < .3 ? 10 : 6));
       }
-    } else if (kind === "bluezone") {  // 블루존 수류탄 (BZ-08): 파란 전기장 + 1초마다 맥박 (맞은 사람과 피해량은 아래에서 기록 그대로)
-      const bzR = fxBlueZone(ctx, x2, y2, te, life, fxS(M, 10 / 56, .55))  /* v192 실제 반경 10m */; if (bzR > 0) bzActive.push([x2, y2, bzR]);
     }
-    if (est && te < 2) { ctx.font = "600 10px Pretendard, sans-serif"; ctx.fillStyle = "rgba(238,232,213,.55)"; ctx.textAlign = "center"; ctx.fillText("추정 위치", x2, y2 + 18); }
+    if(est && ["grenade","molotov"].includes(kind) && te>=wait && te<wait+2){
+      rpLabel(ctx,kind==="grenade"?"폭발 위치 추정":"화염 피해 지점",x2,y2+22,"#ffe0a2",1);
+    } else if(est && !["grenade","molotov","bluezone"].includes(kind) && te<2){ctx.font="600 10px Pretendard, sans-serif";ctx.fillStyle="rgba(238,232,213,.55)";ctx.textAlign="center";ctx.fillText("추정 위치",x2,y2+18)}
   });
-  const bzNow = [];
-  for (const q of R.bz_hits || []) {  // 블루존 수류탄에 실제로 맞은 사람: 맞은 자리·피해량 그대로
-    const a = rp.t - q[0]; if (a < 0) break; if (a > .85 || (q[4] && !rp.foes)) continue;
-    fxBzHit(ctx, X(q[1]), Y(q[2]), a, q[3], q[4]);
-    if (a < .35) bzNow.push([X(q[1]), Y(q[2]), a, q[0]]);
-  }
-  for (const [cx, cy, cr] of bzActive) {  // BN-08 감전 사슬: 가운데 → 같은 순간 맞은 사람들을 가까운 순서로 번개로 이어 줌
-    const vs = bzNow.filter(v => Math.hypot(v[0] - cx, v[1] - cy) < Math.max(cr * 2.2, 40)).sort((p, q) => Math.hypot(p[0] - cx, p[1] - cy) - Math.hypot(q[0] - cx, q[1] - cy));
-    if (!vs.length) continue;
-    FX.go(ctx, 1, fxNow()); let px = cx, py = cy;
-    for (const [vx, vy, a, t0] of vs) { FX.glowPath(FX.bolt(px, py, vx, vy, Math.floor(rp.t * 20) + Math.round(t0 * 10), .3, 4), 2, "150,210,255", 1 - a / .35); px = vx; py = vy; }
-    FX.addGlow(cx, cy, 16, "130,195,255", .8);
-  }
+  rpDrawBzEvidence(ctx,R,X,Y,M,pip);
   // 기절·처치 순간: 맞은 자리에 퍼지는 고리만 (탄도선은 위에서 그리므로 선은 안 그림)
   rp.flashes = rp.flashes.filter(f => f.until > now);
   for (const f of rp.flashes) {
@@ -6054,7 +6267,7 @@ function rpDraw(dt, now, view) {
   }
   // 빛기둥: 블루칩 송신(파랑), 플레어건(빨강), 비상호출(노랑)
   for (const e of R.events) {
-    if (e.k !== "transmit" && e.k !== "ftransmit") continue;
+    if ((e.k !== "transmit" && e.k !== "ftransmit") || e.x == null || e.y == null) continue;
     const age = rp.t - e.t; if (age < 0 || age > 8) continue;
     if (e.k === "ftransmit") rpBeam(ctx, X(e.x), Y(e.y), age, 8, "60,140,255", "110,190,255", `${e.tm ?? ""}팀 블루칩 송신`, teamColor(e.tm || 0), now, .8);  // 적 팀의 블루칩 송신
     else rpBeam(ctx, X(e.x), Y(e.y), age, 8, "60,140,255", "110,190,255", `${rpName(e.by)} 블루칩 송신${e.est ? " (추정)" : ""}`, "#9FD4FF", now);
@@ -6177,11 +6390,12 @@ function rpDraw(dt, now, view) {
         else if ((en.bj || []).some(a => rp.t >= a[0] && rp.t < a[1])) chute = interp(en.tr, rp.t);  /* v313 높은 곳에서 뛰어내려 낙하산 */
       }
       if (chute) {
-        const x = X(chute[0]), y = Y(chute[1]); drawChute(ctx, x, y, "#F2A900", null);
-        drawRandMate(ctx, x, y, 7, false); ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        const x = X(chute[0]), y = Y(chute[1]); const mateR = pip ? 11 : 14, labelY = y - mateR * 2.25 - 13;
+        drawChute(ctx, x, y, "#F2A900", null, mateR);
+        drawRandMate(ctx, x, y, mateR, false); ctx.textAlign = "center"; ctx.textBaseline = "middle";
         const lb = en.n || "랜덤"; ctx.font = "700 11px Pretendard, 'Malgun Gothic', sans-serif"; const tw = ctx.measureText(lb).width + 10;
-        ctx.fillStyle = "rgba(20,23,15,.85)"; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x - tw / 2, y - 46, tw, 16, 8); else ctx.rect(x - tw / 2, y - 46, tw, 16); ctx.fill();
-        ctx.fillStyle = "#e8e2c8"; ctx.fillText(lb, x, y - 38);
+        ctx.fillStyle = "rgba(20,23,15,.85)"; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x - tw / 2, labelY - 8, tw, 16, 8); else ctx.rect(x - tw / 2, labelY - 8, tw, 16); ctx.fill();
+        ctx.fillStyle = "#e8e2c8"; ctx.fillText(lb, x, labelY);
         continue;
       }
     }
@@ -6192,15 +6406,18 @@ function rpDraw(dt, now, view) {
     if (dead) { ctx.globalAlpha = .7; ctx.strokeStyle = "rgba(0,0,0,.6)"; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(x - 7, y - 7); ctx.lineTo(x + 7, y + 7); ctx.moveTo(x + 7, y - 7); ctx.lineTo(x - 7, y + 7); ctx.stroke(); ctx.strokeStyle = "#cfcfcf"; ctx.lineWidth = 2.5; ctx.stroke(); }
     else if ((en.vh || []).some(v => rp.t >= v[0] && rp.t <= (v[1] ?? Infinity))) {  /* v300 랜덤 팀원도 차에 타면 탈것 표시 */
       const vh = en.vh.find(v => rp.t >= v[0] && rp.t <= (v[1] ?? Infinity)), hd = () => rpHeading("m:" + en.n, t => interp(en.tr, t));
-      if (vh[2] === 2) drawMortarSeat(ctx, x, y, 9, "#F2A900", rp.t, en.n);
-      else if (vh[2]) { const C = rpCfg(); drawBRDM(ctx, x, y, C.avatar_r * 2.9, hd(), "#F2A900"); }  /* v302 우리 팀 BRDM과 같은 크기 */
-      else drawVeh(ctx, x, y, 9, "#F2A900", vh[4], hd, now);
+      if (vh[2] === 2) drawMortarSeat(ctx, x, y, 9, "#39E5CD", rp.t, en.n);
+      else if (vh[2]) { const C = rpCfg(); drawBRDM(ctx, x, y, C.avatar_r * 2.9, hd(), "#39E5CD"); }  /* v302 우리 팀 BRDM과 같은 크기 */
+      else drawVeh(ctx, x, y, 9, "#39E5CD", vh[4], hd, now);
     }
     else { if (down) { ctx.beginPath(); ctx.arc(x, y, 10 + 7 + Math.sin(now / 140) * 3, 0, Math.PI * 2); ctx.strokeStyle = "#E0532F"; ctx.lineWidth = 2.5; ctx.stroke(); }  /* v307 기절: 우리 팀과 같은 깜빡이는 붉은 고리 + 회색 */
-      drawRandMate(ctx, x, y, 10, down); }
+      drawRandMate(ctx, x, y, pip ? 9 : 12, down);
+      const rv=(en.kn||[]).find(q=>q[2]===1 && rp.t>=q[1] && rp.t<q[1]+1.8);
+      if(rv) fxRevive(ctx,x,y,rp.t-rv[1],12,"#39E5CD",now);
+    }
     const lb = (en.n || "랜덤") + (dead ? " 사망" : down ? " 기절" : ""); ctx.font = "700 11px Pretendard, 'Malgun Gothic', sans-serif"; const tw = ctx.measureText(lb).width + 10;
-    ctx.fillStyle = "rgba(20,23,15,.85)"; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x - tw / 2, y - 29, tw, 16, 8); else ctx.rect(x - tw / 2, y - 29, tw, 16); ctx.fill();
-    ctx.fillStyle = "#e8e2c8"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(lb, x, y - 21);
+    ctx.fillStyle = "rgba(20,23,15,.85)"; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x - tw / 2, y - 33, tw, 16, 8); else ctx.rect(x - tw / 2, y - 33, tw, 16); ctx.fill();
+    ctx.fillStyle = "#e8e2c8"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(lb, x, y - 25);
     ctx.restore();
   }
   // 플레이어
@@ -6480,6 +6697,26 @@ function rpDraw(dt, now, view) {
   }
 
   // 우리 팀 사격: 쏜 방향으로 총구 화염만 (선은 실제로 맞힌 총알만 그림)
+  // 점선은 추정 조준 방향. 실제 명중점은 아래 피해 기록에서만 그린다.
+  if (R.shot_v >= 2) {
+    const drawn = new Set();
+    const shots=R.shots || [];
+    let left=0,right=shots.length;
+    while(left<right){const m=(left+right)>>1;if(shots[m][0]<=rp.t)left=m+1;else right=m}
+    for(let i=left-1;i>=0;i--){
+      const [t,slot,tx,ty,hit,sx,sy]=shots[i], age=rp.t-t;
+      if(age>.42) break;
+      if(age<0 || drawn.has(slot)) continue;
+      drawn.add(slot);
+      if(hit || tx==null || ty==null) continue;
+      const p=R.players.find(q=>q.slot===slot);
+      const a=sx!=null && sy!=null?[sx,sy]:p && curPos(p,t);
+      if(!a) continue;
+      ctx.save();ctx.globalAlpha=.72*(1-age/.42);ctx.strokeStyle=RP_COLORS[slot%4];
+      ctx.lineWidth=1;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(X(a[0]),Y(a[1]));ctx.lineTo(X(tx),Y(ty));ctx.stroke();
+      ctx.setLineDash([]);ctx.beginPath();ctx.arc(X(tx),Y(ty),3,0,Math.PI*2);ctx.stroke();ctx.restore();
+    }
+  }
   if (R.shot_v >= 2) {  /* v313 실제로 쏜 시각마다 한 발씩 · 겨눈 곳을 모르면 방향 없는 둥근 섬광 */
     const SH = R.shots || []; let lo3 = 0, hi3 = SH.length;
     while (lo3 < hi3) { const m = (lo3 + hi3) >> 1; if (SH[m][0] < rp.t - .1) lo3 = m + 1; else hi3 = m; }
@@ -6528,7 +6765,12 @@ function rpDraw(dt, now, view) {
     if (age < .09) {  // 총구 화염 (우리 팀도, 적도)
       rpMuzzle(ctx, x1, y1, Math.atan2(y2 - y1, x2 - x1), 1 - age / .09, r0, dd);
     }
-    if (age < .35) {  // 가는 탄도선
+    if (side === 0 && age < .68) {
+      ctx.save();ctx.globalAlpha=Math.min(1,(.68-age)*2.5);ctx.strokeStyle="#fff1af";ctx.lineWidth=1;
+      ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+      ctx.fillStyle="#fff5bb";ctx.beginPath();ctx.arc(x2,y2,2.4,0,Math.PI*2);ctx.fill();
+      ctx.beginPath();ctx.arc(x2,y2,5,0,Math.PI*2);ctx.stroke();ctx.restore();
+    } else if (age < .35) {  // 가는 탄도선
       ctx.globalAlpha = 1 - age / .35; ctx.strokeStyle = side === 0 ? "rgba(255,240,200,.9)" : "rgba(255,110,90,.6)"; ctx.lineWidth = side === 0 ? 1 : .8;
       const s0 = dd > r0 * 2 ? r0 / dd : 0;  // 쏜 사람 아이콘 가장자리부터 (아주 가까우면 가운데부터)
       ctx.beginPath(); ctx.moveTo(x1 + (x2 - x1) * s0, y1 + (y2 - y1) * s0); ctx.lineTo(x2, y2); ctx.stroke(); ctx.globalAlpha = 1;
@@ -6573,12 +6815,23 @@ function rpTargetSpeed() {
   if (hot) return fs;  // 총소리가 나는 동안만 교전 배속
   // 다음 총격(같은 교전의 다음 구간, 또는 다음 교전)까지: 원래 배속으로 가다가 직전에 감속해서 교전 배속으로 도착
   const nseg = f && f.segs.find(sg => sg[0] > rp.t), nf = rpUpcomingFight(rp.t), next = nseg ? nseg[0] : nf ? nf.t0 : null;
+  if (!rp.reel && sp>=10) {
+    const quiet = Math.min(200,C.quiet_speed);
+    if (rp.t<rp.landing+4) sp=Math.min(sp,rp.t<rp.jumpAt ? 9 : 6);
+    else if (!f) {
+      const lead=nf ? nf.t0-rp.t : Infinity;
+      const ease=Math.min(1,Math.max(0,(lead-7)/32));
+      sp+=(Math.max(sp,quiet)-sp)*ease*ease*(3-2*ease);
+    }
+    if(f && nseg && nseg[0]-rp.t>3) sp=Math.max(sp,Math.min(quiet, 2*(nseg[0]-rp.t)));
+    // 긴 이동이나 화면 재구성 중에는 빨리감기를 줄인다.
+    const lag=rp.motion?.travel || 0;
+    sp=Math.min(sp,Math.max(4, quiet/(1+lag*8)));
+  }
   if (next != null) {
     const lead = next - rp.t;
-    if (lead < sp * .9) return Math.max(fs, Math.min(sp, lead * 1.1));
+    if (lead < sp * .9) return Math.max(fs, Math.min(sp, lead * (rp.reel || rp.speed<10 ? 1.1 : 1.65)));
   }
-  if (f) return sp;  // 교전 중 잠깐 조용한 틈: 원래 배속 (빨리감기는 안 함)
-  if (!rp.reel && sp >= 10 && (!nf || nf.t0 - rp.t > 25)) return Math.max(sp, C.quiet_speed);  // 조용한 구간은 빨리감기 (1·4배는 그대로)
   return sp;
 }
 const replayImgs = {};
@@ -6863,7 +7116,7 @@ function fxMolotov(c, x, y, te, life, s, seed) {  // MO-01 번지는 불길: 울
     F.puff(x + .6 * u * sz * 1.2 + Math.sin(te * .7 + j) * sz * .12 + (F.hh(seed, j) - .5) * sz * .5, y - 6 * S - u * sz * 1.6, sz * (.35 + u * .9), [70, 66, 62], .45 * f * F.bell(u) * Math.min(1, te / .8)); }
 }
 function fxSmoke(c, x, y, te, life, s, seed) {  // SM-01 뭉게구름 / SM-07 입체 볼륨 — 던질 때마다 둘 중 하나 + 모양(길쭉함·방향·덩어리 수·흘러감)이 매번 다름
-  const F = FX, S = F.go(c, s, fxNow()), g = F.eo(F.clamp((te - .15) / 2.2)), f = 1 - F.sst(life - 3, life, te); if (f <= 0 || g <= 0) return;
+  const F = FX, S = F.go(c, s, fxNow()), g = F.eo(F.clamp(te / 2.2)), f = 1 - F.sst(life - 3, life, te); if (f <= 0 || g <= 0) return;
   const h = k => F.hh(seed, k), kind = h(7) < .5 ? 0 : 1, sx = .82 + h(8) * .4, sy = .8 + h(9) * .32, rot = h(10) * F.TAU, cr = Math.cos(rot), sr = Math.sin(rot);
   const dAn = h(13) * F.TAU, drift = Math.min(te, 14) * 1.1 * S, dx = Math.cos(dAn) * drift, dy = Math.sin(dAn) * drift, R = 62 * S * (.9 + h(14) * .25);
   const P = (an, d) => { const ux = Math.cos(an) * d * sx, uy = Math.sin(an) * d * sy; return [x + ux * cr - uy * sr, y + ux * sr + uy * cr]; };
@@ -6898,7 +7151,7 @@ function fxBlind(c, px, py, a, dur, r0) {  // FB-03 눈먼 사람: 하얀 후광
   c.fillStyle = "rgba(0,0,0,.65)"; c.fillRect(px - 12, py + r0 + 3, 24, 4); c.fillStyle = "#FFF1A8"; c.fillRect(px - 12, py + r0 + 3, 24 * k, 4);
 }
 function fxBlueZone(c, x, y, te, life, s) {  // BN-01 블루존 커튼: 실제 블루존 벽처럼 테두리가 밝은 띠로 일렁이고 안쪽은 푸른 안개
-  const F = FX, S = F.go(c, s, fxNow()), k = F.eo(F.clamp((te - .2) / .5)) * (1 - F.sst(life - 5, life, te)), R = 56 * S * k;  /* v192 5초 유지 후 5초 동안 줄어듦 (실제와 같게) */ if (k <= 0 || R < 1) return 0;
+  const F = FX, S = F.go(c, s, fxNow()), k = 1, R = 56 * S; if (k <= 0 || R < 1) return 0;
   const g = c.createRadialGradient(x, y, R * .2, x, y, R); g.addColorStop(0, `rgba(40,100,255,${.08 * k})`); g.addColorStop(.75, `rgba(50,120,255,${.2 * k})`); g.addColorStop(1, `rgba(90,160,255,${.45 * k})`);
   c.save(); c.beginPath(); c.arc(x, y, R, 0, Math.PI * 2); c.fillStyle = g; c.fill();
   c.lineCap = "butt"; c.lineWidth = Math.max(1.2, 2.4 * S); const tt = te;
@@ -7184,7 +7437,8 @@ function rpSound(t0, t1) {  // 재생하며 지나간 0.x초 사이에 일어난
     if (ts > t1 || ts < t0 - 1) continue;
     for (const off of [.05, .3, .55, .8]) if (inT(ts + off)) rpPlaySnd("shot", fx, fy, .7 * dens);
   }
-  for (const [tt, , , , kind, ix, iy, , boomAt] of [...(R.throws || []), ...(rp.foes ? R.foe_throws || [] : [])]) {  // 투척물이 터지는 순간
+  for (const [tt, , , , kind, ix, iy, est, boomAt] of [...(R.throws || []), ...(rp.foes ? R.foe_throws || [] : [])]) {  // 투척물이 터지는 순간
+    if(est===2 || (kind==="molotov" && est===1)) continue;
     const {FLY, fuse, wait} = throwTiming(kind, boomAt), bt = tt + (boomAt != null ? boomAt : FLY + (kind === "c4" ? fuse : wait));
     if (!inT(bt)) continue;
     rpPlaySnd({grenade: "boom", sticky: "boom", c4: "boom", molotov: "fire", flash: "flash", smoke: "hiss", bluezone: "zap"}[kind] || "boom", ix, iy);
@@ -7345,6 +7599,11 @@ function rpAmb(map) {  // 매 장면마다 부름: map = 지금 들려줄 맵 (�
   }
 }
 function throwTiming(kind, boomAt) {  // 투척물 비행 시간 · C4 타이머 · 떨어져서 터지기까지 (그림과 흔들림이 같은 시각을 쓰게)
+  // 효과·소리·흔들림은 같은 상대 시각을 쓴다. 이동 중 보간은 연출이다.
+  if(["grenade","molotov","smoke"].includes(kind) && Number.isFinite(boomAt) && boomAt>=0){
+    const FLY=kind==="grenade"?Math.min(2.5,boomAt):boomAt;
+    return {FLY,wait:boomAt-FLY,fuse:0};
+  }
   const wait = {grenade: .5, sticky: .3}[kind] || 0;
   const FLY = boomAt == null || kind === "c4" ? 1.1 : kind === "molotov" ? Math.max(.5, Math.min(1.1, boomAt)) : Math.max(.5, Math.min(2.5, boomAt - wait));
   const fuse = kind === "c4" ? (boomAt != null && boomAt >= 13 && boomAt <= 19 ? boomAt : 16) - FLY : boomAt != null ? Math.max(.5, boomAt - FLY) : 4;  /* v167 C4는 던지고 16초 뒤 폭발 */
@@ -7364,7 +7623,7 @@ function rpBooms(R) {  // 흔들림을 줄 폭발들: [시각, x, y, 종류]
   if (R._booms) return R._booms;
   const B = [];
   for (const [th, foe] of [...(R.throws || []).map(q => [q, 0]), ...(R.foe_throws || []).map(q => [q, 1])]) {
-    const [tt, , , , kind, ix, iy, , boomAt] = th; if (!SHAKE[kind]) continue;
+    const [tt, , , , kind, ix, iy, est, boomAt] = th; if (!SHAKE[kind] || est===2) continue;
     const T = throwTiming(kind, boomAt);
     B.push([tt + T.FLY + (kind === "c4" ? T.fuse : T.wait), ix, iy, kind, foe]);
   }
@@ -8720,26 +8979,49 @@ const HZ_STYLE = {
 };
 function rpBuildHazards(R) {  // 기록된 방해 요소 → 구간들 [{kind, name, t0, t1, ser: [[t, x, y, r]]}] + 발생·사라짐 기록을 교전 기록에 넣음
   const series = [];
-  const redKind = R.map === "Desert_Main" ? "sand" : "red";  // 미라마는 레드존 대신 모래폭풍 (25.1 패치)
-  series.push([redKind, (R.zones || []).map(z => [z[0], z[7], z[8], z[9]])]);
+  const direct = (R.zones || []).map(z => [z[0], z[7], z[8], (z[7] || z[8]) ? z[9] : 0]);
+  // 미라마의 일반 레드존 필드는 모래폭풍의 직접 증거가 아니다.
+  if (R.map !== "Desert_Main") series.push(["red", direct, false]);
   for (const [key, ser] of Object.entries(R.hz || {})) {
-    const k = key.toLowerCase(), kind = /blizzard|snow/.test(k) ? "snow" : /sand/.test(k) ? "sand" : /black/.test(k) ? "black" : /red/.test(k) ? "red"
-      : /emp|electro|magnet/.test(k) ? "emp" : /storm/.test(k) ? (R.map === "DihorOtok_Main" ? "snow" : "sand") : R.map === "Desert_Main" ? "sand" : R.map === "Neon_Main" ? "emp" : "red";
-    series.push([kind, ser]);
+    const k = key.toLowerCase().replace(/[ _-]/g,"");
+    const kind = /^(emp|empzone|electromagneticpulse|electromagneticpulsezone|electromagneticzone)$/.test(k) ? "emp"
+      : /^(sand|sandzone|sandstorm|sandstormzone|duststorm|duststormzone)$/.test(k) ? "sand"
+      : /^(blizzard|snow)/.test(k) ? "snow" : /^black/.test(k) ? "black" : /^red/.test(k) ? "red" : null;
+    if (!kind || !Array.isArray(ser)) continue;
+    const estimated = /est[0-9]*$/i.test(k);
+    if (kind==="red" && (R.map==="Desert_Main" || (estimated && direct.some(q=>q[3]>0)))) continue;
+    const strict = kind==="emp" || kind==="sand";
+    if (strict && R.map !== (kind==="emp" ? "Neon_Main" : "Desert_Main")) continue;
+    const samples = strict ? ser.filter(q=>Array.isArray(q)&&Number.isFinite(q[0])).map(q=>
+      [q[1],q[2],q[3]].every(Number.isFinite) && q[1]>=0 && q[1]<=1 && q[2]>=0 && q[2]<=1 &&
+      (q[1]||q[2]) && q[3]>0 && q[3]<=1 ? q : [q[0],0,0,0]) : ser;
+    series.push([kind, samples, estimated]);
   }
   const out = [];
-  for (const [kind, ser] of series) {
+  for (const [kind, ser, estimated] of series) {
+    const confirmedOnly = kind==="emp" || kind==="sand";
     let cur = null;
     for (const q of ser) {
       if (q[3] > 0) {
+        if (cur && !estimated && q[0]-cur.t1>25) {
+          if (!confirmedOnly) cur.t1+=1;
+          if (cur.t1>cur.t0) out.push(cur);
+          cur=null;
+        }
         const jump = cur && Math.hypot(q[1] - cur.ser[cur.ser.length - 1][1], q[2] - cur.ser[cur.ser.length - 1][2]) > Math.max(q[3], .05) * 1.5;  // 새 자리에 다시 생김
-        if (!cur || jump) { if (cur) out.push(cur); cur = {kind, ...HZ_STYLE[kind], t0: q[0], t1: q[0], ser: []}; }
+        if (!cur || jump) { if (cur && cur.t1>cur.t0) out.push(cur); cur = {kind, ...HZ_STYLE[kind], estimated, name: HZ_STYLE[kind].name + (estimated ? " (추정)" : ""), t0: q[0], t1: q[0], ser: []}; }
         cur.ser.push(q); cur.t1 = q[0];
       } else if (cur) { cur.t1 = q[0]; out.push(cur); cur = null; }
     }
-    if (cur) { cur.t1 = Math.max(cur.t1, R.duration || cur.t1); out.push(cur); }
+    if (cur) {
+      if (!confirmedOnly) cur.t1=Math.min(cur.t1+1,R.duration||Infinity);
+      if (cur.t1>cur.t0) out.push(cur);
+    }
   }
-  if (!R._hzEv) {  // 교전 기록 줄에 '발생 / 사라짐'
+  for (const h of out) if (h.kind==="emp" || h.kind==="sand") h.ser=[h.ser[0]];
+  if (!R._hzEv) {
+    R.events=R.events.filter(e=>!(e.k==="hazard" && /EMP|모래폭풍/i.test(e.name||""))); // 캐시의 이전 표시 제거
+    // 교전 기록 줄에 '발생 / 사라짐'
     R._hzEv = true;
     for (const h of out) {
       const q = h.ser[0];
@@ -8753,7 +9035,7 @@ function rpBuildHazards(R) {  // 기록된 방해 요소 → 구간들 [{kind, n
 function rpHazardsAt(t) {  // 지금 있는 방해 요소: 위치·크기를 기록 사이에서 부드럽게 (모래폭풍은 움직임)
   const res = [];
   for (const h of rp.hazards || []) {
-    if (t < h.t0 || t > h.t1) continue;
+    if (t < h.t0 || t >= h.t1) continue;
     const S = h.ser; let i = 0; while (i < S.length - 1 && S[i + 1][0] <= t) i++;
     const a = S[i], b = S[Math.min(i + 1, S.length - 1)], k = b[0] > a[0] ? Math.max(0, Math.min(1, (t - a[0]) / (b[0] - a[0]))) : 0;
     const x = a[1] + (b[1] - a[1]) * k, y = a[2] + (b[2] - a[2]) * k, r = a[3] + (b[3] - a[3]) * k;
@@ -8768,12 +9050,14 @@ function rpHazardTag(ctx, h, cx, cy, rr) {  // 이름 + 지난 시간 (진행 �
 }
 function rpSandZone(ctx, cx, cy, rr, now, h, pip) {  // 미라마 모래폭풍 (SS-01): 누런 먼지 덩어리가 휘감기며 굽은 모래 줄기가 돌고, 가장자리는 부드럽게 + 가는 방향 화살표
   const F = FX, T = now / 1000, s = rr / 105.6; F.go(ctx, s, T);
+  ctx.save(); ctx.beginPath(); ctx.arc(cx,cy,rr,0,Math.PI*2); ctx.clip();
   const n = pip ? 20 : 34;
   for (let i = 0; i < n; i++) { const an = F.hh(i, 1) * F.TAU + T * .12 * (i % 2 ? 1 : -1), d = Math.sqrt(F.hh(i, 2)) * rr * .92, q = F.fbm(i * .3, T * .2);
     F.puff(cx + Math.cos(an) * d, cy + Math.sin(an) * d, (24 + F.hh(i, 3) * 22) * s, [190 + q * 30, 150 + q * 26, 96 + q * 20].map(Math.round), .38 + q * .2); }
   ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, rr, 0, Math.PI * 2); ctx.clip(); ctx.lineCap = "round";
   for (let j = 0; j < 14; j++) { const r = 20 * s + F.hh(j, 4) * rr * .8, a0 = F.hh(j, 5) * F.TAU + T * (.5 + F.hh(j, 6) * .4);
     ctx.beginPath(); ctx.arc(cx, cy, r, a0, a0 + .9); ctx.strokeStyle = "rgba(255,230,180,.38)"; ctx.lineWidth = Math.min(5, (1 + F.hh(j, 7) * 1.4) * Math.max(1, s * .5)); ctx.stroke(); }
+  ctx.restore();
   ctx.restore();
   const sp = Math.hypot(h.vx, h.vy);
   if (sp > 1e-6) {  // 가는 방향 화살표 (먼지 안쪽 가장자리)
@@ -8794,25 +9078,53 @@ function rpSnowZone(ctx, cx, cy, rr, now, h, pip) {  // 눈보라: 하얀 안개
   ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, rr, 0, Math.PI * 2); ctx.setLineDash([8, 6]); ctx.lineDashOffset = -now / 50; ctx.strokeStyle = "rgba(225,240,255,.95)"; ctx.lineWidth = 2.5; ctx.stroke(); ctx.restore();
   if (h) rpHazardTag(ctx, h, cx, cy, rr);
 }
-function rpEmpZone(ctx, cx, cy, rr, now, h) {  // 론도 EMP 존: 보랏빛 전자기장 + 안쪽에서 퍼지는 물결 + 튀는 번개
-  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, rr, 0, Math.PI * 2);
-  const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, rr); g.addColorStop(0, "rgba(150,90,255,.12)"); g.addColorStop(1, `rgba(150,90,255,${.32 + Math.sin(now / 300) * .06})`);
-  ctx.fillStyle = g; ctx.fill(); ctx.clip();
-  for (let k = 0; k < 4; k++) { const d = ((now / 1800 + k / 4) % 1) * rr; ctx.beginPath(); ctx.arc(cx, cy, d, 0, Math.PI * 2); ctx.strokeStyle = `rgba(200,170,255,${(1 - d / rr) * .45})`; ctx.lineWidth = 2; ctx.stroke(); }
-  ctx.restore();
-  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, rr, 0, Math.PI * 2); ctx.strokeStyle = "#C7A8FF"; ctx.lineWidth = 2.2; ctx.shadowColor = "#A070FF"; ctx.shadowBlur = 10; ctx.stroke(); ctx.restore();
-  const tick = Math.floor(now / 110);
-  ctx.save(); ctx.strokeStyle = "#EFE6FF"; ctx.shadowColor = "#A070FF"; ctx.shadowBlur = 10; ctx.lineCap = "round";
-  for (let b = 0; b < 8; b++) {
-    if (rpHash(tick, b + 40) < .35) continue;
-    const an = rpHash(tick, b) * Math.PI * 2, d0 = Math.sqrt(rpHash(tick, b + 7)) * rr * .9, len = Math.min(rr * .5, 16 + rpHash(tick, b + 9) * 30);
-    let px = cx + Math.cos(an) * d0, py = cy + Math.sin(an) * d0, dir = rpHash(tick, b + 2) * Math.PI * 2;
-    ctx.lineWidth = 1 + rpHash(tick, b + 3) * 1.4; ctx.beginPath(); ctx.moveTo(px, py);
-    for (let i = 1; i <= 5; i++) { dir += (rpHash(i, tick + b) - .5) * 1.4; px += Math.cos(dir) * len / 5; py += Math.sin(dir) * len / 5; ctx.lineTo(px, py); }
-    ctx.stroke();
+function rpEmpZone(ctx,cx,cy,r,now,h,pip) {
+  if (!(r>0)) return;
+  const tau=2*Math.PI, time=h.age, detail=!pip && r>65;
+  ctx.save(); ctx.translate(cx,cy); ctx.lineCap="round";
+  const ring=(rad,color,width,a=0,b=tau)=>{
+    ctx.beginPath(); ctx.arc(0,0,rad,a,b); ctx.strokeStyle=color; ctx.lineWidth=width; ctx.stroke();
+  };
+  ctx.save();ctx.beginPath();ctx.arc(0,0,r,0,tau);ctx.clip();
+  const field=ctx.createRadialGradient(0,0,0,0,0,r);
+  field.addColorStop(0,"#491a851d");field.addColorStop(.68,"#6336cf2b");
+  field.addColorStop(.93,"#7146f268");field.addColorStop(1,"#91ecff85");
+  ctx.fillStyle=field;ctx.fillRect(-r,-r,2*r,2*r);
+  if(detail){
+    const step=Math.max(18,r/8);
+    ctx.beginPath();
+    for(let i=-8;i<=8;i++)for(let j=-6;j<=6;j++){
+      const x=i*step*1.5,y=(j+(i&1)*.5)*step*1.732;
+      if(Math.hypot(x,y)>r+step)continue;
+      ctx.moveTo(x-step,y);
+      for(let k=4;k<=6;k++)ctx.lineTo(x+step*Math.cos(k*tau/6),y+step*Math.sin(k*tau/6));
+    }
+    ctx.strokeStyle="#c0caff27";ctx.lineWidth=.7;ctx.stroke();
+  }
+  // 경계는 고정하고 전류만 호를 따라 이동시킨다.
+  for(let i=0;i<(detail?6:3);i++){
+    const a=i*tau/(detail?6:3)+time*.24, len=.24+.16*Math.sin(i+time*1.4);
+    ring(r*.974,"#dabaff89",3,a,a+len);
+    ring(r*.974,"#eaffff",1,a,a+len);
+    const phase=time*.95+i*.381, tick=Math.floor(phase);
+    const alpha=Math.sin(Math.PI*(phase-tick))**2;
+    if(alpha<.06)continue;
+    ctx.save();ctx.globalAlpha=alpha*.9;ctx.rotate(a);
+    ctx.beginPath();ctx.moveTo(r,0);
+    const length=Math.min(105,r*(.28+.38*rpHash(i,tick)));
+    for(let j=1;j<=10;j++){
+      const x=r-length*j/10,y=(rpHash(i*101+j,tick)-.5)*length*.23;
+      ctx.lineTo(x,y);
+      if(detail && j===5){ctx.lineTo(x-length*.09,y+length*.16);ctx.lineTo(x-length*.22,y+length*.19);ctx.moveTo(x,y)}
+    }
+    for(const [w,col] of [[6,"#8741ff66"],[3,"#91bcffbc"],[1,"#ffffff"]]){
+      ctx.lineWidth=w;ctx.strokeStyle=col;ctx.stroke();
+    }
+    ctx.restore();
   }
   ctx.restore();
-  rpHazardTag(ctx, h, cx, cy, rr);
+  ring(r,"#301364b0",4);ring(r,"#b8a1ff",1.6);
+  ctx.restore();rpHazardTag(ctx,h,cx,cy,r);
 }
 function rpRondoField(ctx, cx, cy, R0, W, H, now) {  // 론도 자기장: 경계 밖으로 퍼지는 보랏빛 물결 + 경계에서 튀는 번개
   ctx.save(); ctx.beginPath(); ctx.rect(-50, -50, W + 100, H + 100); ctx.arc(cx, cy, R0, 0, Math.PI * 2, true); ctx.clip("evenodd");
@@ -8939,8 +9251,8 @@ function drawPlane(ctx, x, y, ang, col, size = 11) {
   ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = "rgba(0,0,0,.7)"; ctx.lineWidth = 1.5; ctx.stroke();
   ctx.restore();
 }
-function drawChute(ctx, x, y, col, av) {  // 낙하 중: 사진(적은 팀 색 동그라미) 위에 작은 낙하산 배지
-  const has = av && av.complete && av.naturalWidth, r = has ? 13 : 6, rc = has ? 11 : 7, cy = y - r - rc * .45;
+function drawChute(ctx, x, y, col, av, mateR = 0) {  // 낙하 중: 사진(적은 팀 색 동그라미) 위에 작은 낙하산 배지
+  const has = av && av.complete && av.naturalWidth, r = mateR || (has ? 13 : 6), rc = mateR ? mateR * .86 : has ? 11 : 7, cy = y - r - rc * .45;
   ctx.save();
   ctx.beginPath(); ctx.arc(x, y, r + 3, 0, Math.PI * 2); ctx.fillStyle = "#14170F"; ctx.fill();
   ctx.beginPath(); ctx.arc(x, y, r + 2, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill();
@@ -8968,8 +9280,9 @@ function routeLine(rt) {  // 비행기 경로를 지도 끝에서 끝까지
 function rpFrame(now) {
   const R = rp.data; if (!R) return;
   const dt = Math.min(.1, (now - rp.last) / 1000); rp.last = now;
+  rp.frameStart=rp.t;
   const target = rpTargetSpeed();
-  rp.curSpeed += (target - rp.curSpeed) * Math.min(1, dt * (target < rp.curSpeed ? 6 : 3));
+  rp.curSpeed += (target - rp.curSpeed) * -Math.expm1(-dt * (target < rp.curSpeed ? 5 : 1.65));
   $("#rpSpd").textContent = (rpAuto() && rp.playing ? (rp.focusHot ? `교전 ${+rpCfg().fight_speed.toFixed(2)}배속` : `${Math.round(rp.curSpeed)}배속`) : "") + (rpFightHide() ? " · 동선 숨김" : "");
   if (rp.playing && !rp.dragging) {
     let nt = Math.min(R.duration, rp.t + dt * rp.curSpeed);
@@ -8985,9 +9298,9 @@ function rpFrame(now) {
   if (!rp.playing || rp.dragging) try { rpHum(false); } catch {}
   try { rpAmb(rp.playing && !rp.dragging && rp.sndOn && soundOn() && rp.curSpeed <= 12 && !rp.reelBgm ? R.map : null); } catch {}  // v91 맵별 배경 소리
   if (rp.kc && rp.t >= rp.kc.e.t + 2.5) { if (rp.ngExit) { rp.ngExit = false; rpKillcamEnd(false); closeReplay(); return; } rpKillcamEnd(); }  // 킬캠 끝 → 보던 자리로 (v264 NG에서 열었으면 닫기)
-  rpUpdatePip(now, dt);
   try {  // 한 장면에서 그림 오류가 나도 재생이 멈추지 않게
     rpEvents(now); rpLegend(now); rpDraw(dt, now);
+    rpUpdatePip(now,dt);
     if (rp.pip && rp.pip.on && rp.pip.cam) rpDraw(dt, now, {c: $("#rpPipCanvas"), cam: rp.pip.cam});  // 오른쪽 아래 보조 화면
     if (now - (rp.miniAt || 0) > 66) { rp.miniAt = now; rpMini(now); }  // 미니맵 (초당 15번)
   } catch (err) { if (!rp._errShown) { rp._errShown = true; console.error(err); } }
@@ -9929,7 +10242,7 @@ document.querySelectorAll(".set-tabs button").forEach(b => b.onclick = () => {
   document.querySelectorAll(".set-pane").forEach(p => p.classList.toggle("on", p.dataset.pane === b.dataset.tab));
   $(".set-body").scrollTop = 0;
 });
-const RP_RECOMMEND = {rpCfgSpeed: 2, rpCfgQuiet: 60, rpCfgLull: 4, rpCfgPre: 1.5, rpCfgPost: 2, rpCfgGap: 10,
+const RP_RECOMMEND = {rpCfgSpeed: 2, rpCfgQuiet: 85, rpCfgLull: 4, rpCfgPre: 1.5, rpCfgPost: 2, rpCfgGap: 10,
   rpCfgNear: 260, rpCfgFit: 2.6, rpCfgPunch: 200, rpCfgZone: 4, rpCfgShake: 1, rpCfgCrowd: .6, rpCfgHud: 1, rpCfgTeam: 1};
 $("#btnRpRecommend").onclick = () => { for (const [id, v] of Object.entries(RP_RECOMMEND)) $("#" + id).value = v; };
 $("#btnOpenImages").onclick = () => api("api/open_images", {}).catch(e => alert(e.message));
@@ -9972,7 +10285,7 @@ $("#settingsForm").addEventListener("submit", async e => {
   body.share = {enabled: false, pin: $("#sharePin").value.trim()};  // 친구 조회 공유(같은 네트워크)는 없앰 — 웹 공유만
   body.publish = pubBody();
   body.team_icon = document.querySelector('input[name="teamIcon"]:checked')?.value ?? (state.team_icon || "");
-  body.replay = {fight_speed: +$("#rpCfgSpeed").value || 2, fight_pre: +$("#rpCfgPre").value, fight_post: +$("#rpCfgPost").value, crowd_scale: +$("#rpCfgCrowd").value || .6, quiet_speed: +$("#rpCfgQuiet").value || 60, shake: $("#rpCfgShake").value === "" ? 1 : +$("#rpCfgShake").value,
+  body.replay = {fight_speed: +$("#rpCfgSpeed").value || 2, fight_pre: +$("#rpCfgPre").value, fight_post: +$("#rpCfgPost").value, crowd_scale: +$("#rpCfgCrowd").value || .6, quiet_speed: +$("#rpCfgQuiet").value || 85, shake: $("#rpCfgShake").value === "" ? 1 : +$("#rpCfgShake").value,
     fight_gap: +$("#rpCfgGap").value || 12, fight_lull: +$("#rpCfgLull").value || 5, zone_view_phase: +$("#rpCfgZone").value || 4,
     punch_far_m: $("#rpCfgPunch").value === "" ? 250 : +$("#rpCfgPunch").value,
     zoom_near_m: +$("#rpCfgNear").value || 260, zoom_fit: +$("#rpCfgFit").value || 2.6, hud_scale: +$("#rpCfgHud").value || 1, team_scale: +$("#rpCfgTeam").value || 1};
