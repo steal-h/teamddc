@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<script>(()=>{const V='b875b6d7';const chk=async()=>{try{const t=await (await fetch('index.html?t='+Date.now(),{cache:'no-store'})).text();const m=/app\.html\?v=(\w+)/.exec(t);if(m&&m[1]!==V){let k='ddcUpd'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1);}catch{return;}location.replace('app.html?v='+m[1]);}}catch{}};chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk();});setInterval(chk,300000);})();</script>
+<script>(()=>{const V='e0778a87';const chk=async()=>{try{const t=await (await fetch('index.html?t='+Date.now(),{cache:'no-store'})).text();const m=/app\.html\?v=(\w+)/.exec(t);if(m&&m[1]!==V){let k='ddcUpd'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1);}catch{return;}location.replace('app.html?v='+m[1]);}}catch{}};chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk();});setInterval(chk,300000);})();</script>
 <meta name="robots" content="noindex">
 <script>if(!('serviceWorker' in navigator)||!navigator.serviceWorker.controller)location.replace('index.html?r=1');</script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1D2117"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="TEAM DDC"><link rel="apple-touch-icon" href="icon-192.png">
@@ -2663,9 +2663,9 @@ body.viewer .day-warn{display:none}
 .side70{display:grid;gap:7px}.side70 button{display:grid;grid-template-columns:1fr auto;align-items:center;cursor:pointer;padding:8px 12px;text-align:left;border-left:4px solid var(--who);font-variant-numeric:tabular-nums;line-height:1.25}
 .side70 button:hover{border-color:var(--who)}.side70 button[aria-pressed=false]{opacity:.48}.side70 strong{color:var(--who);font-size:23px;text-align:right}.side70 small{font-size:11px;color:#c4c8b4}.side70 em{text-align:right;font:bold 13px var(--body);color:var(--dust)}.side70 .up{color:#9ee58b}.side70 .dn{color:#ff938c}
 .roles2.profiles70{padding:0;background:none;border:0}.profiles70 .rl-pg{grid-template-columns:repeat(auto-fit,minmax(min(100%,203px),1fr));gap:10px}
-.profiles70 .rl-p{display:block;text-align:center;padding:22px 11px 14px;background:radial-gradient(ellipse at top,color-mix(in srgb,var(--c) 14%,transparent),transparent 60%),linear-gradient(160deg,#293021,#161d14)}
+.profiles70 .rl-p{display:block;text-align:center;padding:22px 11px 14px;background:var(--panel);border-color:var(--line);box-shadow:none}
 .profiles70 .rl-p>img,.profiles70 .rl-ph{width:66px;height:66px;margin:0 auto 13px;box-shadow:0 0 0 3px #171f12,0 0 0 5px var(--c);vertical-align:middle}
-.profiles70 .rl-p b{font-size:21px;line-height:1.4;color:var(--c)}.profiles70 .rl-role{display:inline-block;padding:3px 13px;margin:6px 0 13px;border-radius:24px;color:var(--bone);background:#161b12;border:1px solid #ffffff24}
+.profiles70 .rl-p b{font-size:21px;line-height:1.4;color:var(--c)}.profiles70 .rl-role{display:inline-block;padding:3px 13px;margin:6px 0 13px;border-radius:24px;color:var(--bone);background:var(--panel-2);border:1px solid var(--line)}
 .profiles70 .rl-ln{grid-template-columns:28px minmax(18px,1fr) 32px 26px;gap:4px;height:29px;text-align:left}.profiles70 .rl-ln i{height:7px}.profiles70 .rl-ln u{background:var(--c);border-radius:7px}.profiles70 .rl-ln em{text-align:right;font-size:13px}
 .cal70{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;padding:12px;align-content:start}
 .cal70>strong{text-align:center;padding:4px;color:var(--dust)}.cal70>strong:first-child{color:#ff9887}.cal70>strong:nth-child(7){color:#98cefa}
@@ -2677,17 +2677,16 @@ body.viewer .day-warn{display:none}
 .list70 summary{cursor:pointer;color:var(--dust);padding:14px 3px;font-weight:700}
 @media(max-width:1020px){.month70{grid-template-columns:1fr}.sum70{flex-direction:row;flex-wrap:wrap;gap:12px;padding:12px}.sum70 span{gap:8px}.sum70 .other70{border:0;padding:0}}
 @media(max-width:810px){.plot70{grid-template-columns:1fr}.side70{grid-template-columns:1fr 1fr}.side70 button{padding:8px}.side70 small{grid-column:1/-1}.side70 em{grid-column:2;grid-row:3}.side70 strong{font-size:19px}.cal70{padding:5px;gap:3px}.cal70 .date70,.cal70 .empty70{display:flex;align-items:center;flex-direction:column;justify-content:center;padding:3px 0;font-size:13px;min-height:50px}.date70 small{padding:1px;font-size:10px;white-space:normal;text-align:center;word-break:keep-all}.bird70 img{width:15px}.bird70{font-size:11px}.sum70 strong{font-size:16px}}
-#ddcDuo71 .duo-c{padding:16px;border-radius:13px;background:linear-gradient(140deg,#303a29,#1a2017);box-shadow:inset 0 1px #fff1,0 5px 14px #080b0638;--gl:#b9cf89;border:1px solid #48503c;gap:12px}
-#ddcDuo71 .duo-best{--gl:#ffc351;border-color:#b78a39;background:radial-gradient(ellipse at top right,#64502a,#292c19 67%)}
-#ddcDuo71 .duo-worst{--gl:#fb906e;border-color:#865042}
-#ddcDuo71 .duo-st span{background:#10170f78;border-radius:6px;padding:7px 1px}
-#ddcDuo71 .duo-st b{font:700 16px Arial!important;color:#fcf6df}
-#ddcDuo71 .duo-sc em{font:800 30px Arial;color:var(--gl)}
-#ddcDuo71 .duo-sc i span{background:linear-gradient(90deg,color-mix(in srgb,var(--gl) 50%,#333520),var(--gl));border-radius:8px}
-#ddcDuo71 .duo .duo-c{background:radial-gradient(ellipse at bottom left,color-mix(in srgb,var(--gl) 19%,transparent),transparent 80%),#11160e;border-radius:19px}
-#ddcDuo71 .duo .duo-sc i{box-shadow:0 0 12px color-mix(in srgb,var(--gl) 18%,transparent)}
-#ddcDuo71 .duo .duo-sc em{text-shadow:0 0 20px color-mix(in srgb,var(--gl) 48%,transparent)}
-#ddcDuo71 .duo .duo-st span{background:#0004;border:1px solid #ffffff13}
+#ddcDuo71 .duo-c{padding:16px;border-radius:19px;background:var(--panel);box-shadow:none;--gl:#bcc6a0;border:1px solid var(--line);gap:12px}
+#ddcDuo71 .duo-best{--gl:#F0BD55;border-color:#BB9449}
+#ddcDuo71 .duo-worst{--gl:#ED896E;border-color:#AD6853}
+#ddcDuo71 .duo-tag{background:var(--gl);color:#252318}
+#ddcDuo71 .duo-st span{background:var(--panel-2);border-radius:6px;padding:7px 1px;border:1px solid #ffffff09}
+#ddcDuo71 .duo-st b{font:700 16px Arial!important;color:var(--bone)}
+#ddcDuo71 .duo-sc em{font:800 30px Arial;color:var(--gl);text-shadow:none}
+#ddcDuo71 .duo-sc i{box-shadow:none;background:var(--field)}
+#ddcDuo71 .duo-sc i span{background:var(--gl);border-radius:8px}
+.side70 .up{color:#aac798}.side70 .dn{color:#d39a89}
 #maps71{display:grid;gap:14px;grid-template-columns:repeat(4,1fr)}
 #maps71 article{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;gap:12px;justify-content:end;border-radius:16px;border:1px solid #596047;background:#1e2419;padding:20px;min-height:330px}
 #maps71 article:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0c100afc 3%,#10140ecc 40%,#10140e18 90%),var(--im) center/cover;z-index:-1}
@@ -2736,6 +2735,32 @@ body.viewer .day-warn{display:none}
 .h08 .sum70 .other70,.h08 .memory .daily72{color:#9af1b7}
 @media(max-width:1070px){.month70.h08{grid-template-columns:1fr}.h08 .sum70{flex-flow:row wrap;align-items:center;gap:14px;padding:14px}.h08 .sum70>b{border:0;padding:0}.h08 .sum70 span{gap:7px}}
 @media(max-width:810px){.h08 .cal70{padding:4px;gap:3px}.h08 .cal70>:is(.date70,.empty70){padding:4px 1px 13px;justify-content:flex-start;min-height:86px}.h08 .date70>.bird70{font-size:11px}.h08 .daily72{font-size:10px;text-align:center;word-break:keep-all}.h08 .tag72{justify-content:center}.h08 .sum70 strong{font-size:17px}.h08 .date70:after{left:3px;right:3px}}
+#histBox{background:transparent;color:var(--bone)}
+#histBox :is(.cal70,.sum70){background:var(--panel);border-color:var(--line);box-shadow:none}
+#histBox .empty70{background:var(--panel-2);color:#B5B9A2}
+#histBox .date70{background:#404B32;color:#f1ebd6;border-color:#65734F}
+#histBox .won{background:#4e4727;border-color:#f3cf54}
+#histBox .date70:after{background:linear-gradient(90deg,#e0b25d var(--pct),#ffffff15 0)}
+#histBox :is(.sum70 span,.daily72,.hist-mon span,.cal70 strong){color:#bdc2a1}
+#histBox .cal70 strong:first-child{color:#d69a88}
+#histBox .cal70 strong:nth-child(7){color:#9db7c9}
+#histBox .sum70 strong{color:#f1ebd6}
+#histBox :is(.sum70>b,.sum70 span:nth-child(n+4) strong,.won>.bird70){color:#e0b25d}
+#histBox :is(.memory,.tag72 small,.tag72 .bird70){background:#243d24;color:#a5d99a;border-color:#a5d99a}
+#histBox :is(.other70,.memory .daily72){color:#a5d99a}
+#histBox .memory:after{background:linear-gradient(90deg,#a5d99a var(--pct),#ffffff15 0)}
+#histBox button:hover{outline-color:#e0b25d}
+
+#histBox .date70.won{border-color:#f3cf54}
+#histBox .list70 .memo.hx{background:#243d24;color:#a5d99a;border-color:#a5d99a}
+
+#histBox .daily72{display:flex;align-items:baseline;gap:2px 6px;flex-wrap:wrap;line-height:1.25;font-size:12px;color:#E3E5D2}
+#histBox .daily72 strong{font:800 16px/1.25 var(--body);color:#FFFBE9;white-space:nowrap}
+#histBox .daily72 span{white-space:nowrap}
+#histBox .won .daily72 strong{color:#FFE699}
+#histBox .memory .daily72 strong{color:#BDF0B2}
+#histBox .sum70 span:nth-child(3) strong{color:#FFF3C7;font-weight:800}
+@media(max-width:810px){#histBox .daily72{flex-direction:column;align-items:center;font-size:11px;gap:2px}#histBox .daily72 strong{font-size:14px}#histBox .cal70 .date70{padding-bottom:14px}}
 </style>
 </head>
 <body class="viewer">
@@ -10043,10 +10068,13 @@ function cumDuo() {  /* v175 듀오 궁합: 4명이 늘 같이 하니까 판 수
       <div class="duo-sc"><em>${o.score}</em><small>점</small>${o.d == null ? "" : `<s class="duo-d ${o.d > 0 ? "up" : o.d < 0 ? "dn" : ""}">${o.d > 0 ? "▲" + o.d : o.d < 0 ? "▼" + -o.d : "-"}</s>`}<i><span style="width:${o.score}%"></span></i></div>
       <div class="duo-st">${st("같이 다님", Math.round(o.tog * 100) + "%", "둘 다 살아 있을 때 60m 안에 있던 시간 비율")}${st("살림", o.rv + "번", "서로 기절에서 일으켜 세운 횟수")}${st("블루칩", o.bc + "번", "죽은 짝을 블루칩으로 불러온 횟수")}${st("합작 킬", o.co + "번", "한 명이 기절시키거나 거든 적을 다른 한 명이 처치")}${st("복수", o.rg + "번", "짝을 쓰러뜨린 적을 1분 안에 기절·처치")}</div></div>`).join("")}</div></div>`;
 }
-const TREND_FIX = {"황희권": "#5FD068", "조성용": "#E5484D"};  /* v317 점수 추이: 황희권 녹색 · 조성용 빨강 (나머지는 겹치지 않게 차례로) */
+// v74 점수 추이 전용 색상. 선수 정렬 순서가 바뀌어도 색을 유지한다.
+const TREND_FIX = {"황희권":"#91CA80","조성용":"#E5897F","깐부":"#EBB753","이현진":"#82B9E2"};
 function trendColors(list) {
-  const used = new Set(list.map(p => TREND_FIX[p.name]).filter(Boolean)), pool = PCOL.filter(c => !["#6FCF7F", "#E07A5F"].includes(c) && !used.has(c)); let k = 0;
-  return list.map(p => TREND_FIX[p.name] || pool[k++ % pool.length]);
+  const used=new Set(list.map(p=>TREND_FIX[p.name]));
+  const pool=["#EBB753","#82B9E2","#91CA80","#E5897F","#B6A4CB","#8BBEB0"].filter(c=>!used.has(c));
+  let k=0;
+  return list.map(p=>TREND_FIX[p.name]||pool[k++%pool.length]);
 }
 async function cumTrend(rg) {  /* v171 팀원 점수 추이 비교 (고른 기간의 최근 20일) */
   const box = $("#cumTrend"); if (!box) return;
@@ -10070,7 +10098,7 @@ async function cumTrend(rg) {  /* v171 팀원 점수 추이 비교 (고른 기�
   }).sort((a,b)=>(b.now?.date||"").localeCompare(a.now?.date||"")||((b.now?.total??-Infinity)-(a.now?.total??-Infinity)));
   const TC = trendColors(playersData);
   const lines = playersData.map((p, pi) => { const col = TC[pi], pts = dates.map((d, i) => { const h = (p.history || []).find(q => q.date === d); return h ? [X(i), Y(h.total), h] : null; }).filter(Boolean);
-    const area=pi===cards[0].pi && pts.length>1 ? `<defs><linearGradient id="ddcArea70" x2="0%" y2="100%"><stop stop-color="${col}" stop-opacity=".26"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><polygon points="${pts[0][0]},${H-pb} ${pts.map(q=>q[0]+","+q[1]).join(" ")} ${pts.at(-1)[0]},${H-pb}" fill="url(#ddcArea70)" pointer-events="none"/>`:"";
+    const area=pi===cards[0].pi && pts.length>1 ? `<defs><linearGradient id="ddcArea70" x2="0%" y2="100%"><stop stop-color="${col}" stop-opacity=".15"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><polygon points="${pts[0][0]},${H-pb} ${pts.map(q=>q[0]+","+q[1]).join(" ")} ${pts.at(-1)[0]},${H-pb}" fill="url(#ddcArea70)" pointer-events="none"/>`:"";
     return `<g class="tr-l" data-i="${pi}">${area}<polyline points="${pts.map(q => q[0] + "," + q[1]).join(" ")}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linejoin="round"/>${pts.map(q => `<circle cx="${q[0]}" cy="${q[1]}" r="3.2" fill="${col}"/><circle class="lc-hit" cx="${q[0]}" cy="${q[1]}" r="10" fill="transparent" tabindex="0" data-tip="${esc(p.name)} · ${q[2].date.slice(5).replace("-", "/")} · ${sc(q[2].total)}점 · ${q[2].rank}위"/>`).join("")}</g>`; }).join("");
   box.innerHTML = `<div class="sec"><h3>점수 추이 <small>최근 ${dates.length}일</small></h3></div><div class="plot70">
     <div class="trend"><svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="팀원 점수 추이">${ticks}${xl}${lines}</svg></div>
@@ -10095,7 +10123,7 @@ function month70(rows,y,m){
     const note=d.memory?"비공식":extra?"공식":"";
     return `<${tag} class="date70 ${d.memory?"memory":d.wins?"won":""}" ${d.has_detail?'type="button" data-open="'+d.date+'"':""} title="${esc(msg)} · ${note} 승률 ${score}" aria-label="${esc(msg)} · ${note} 승률 ${score}" style="--pct:${rate||0}%">
       <b>${day}</b>${chick(d.wins)}
-      <span class="daily72">${d.games}판 · ${score}</span>
+      <span class="daily72"><strong>${d.games}판</strong><span>${score}</span></span>
       ${extra||d.memory?`<span class="tag72"><small>비공식${d.memory?"":" +"+extra}</small>${d.side_wins?chick(d.side_wins):""}</span>`:""}
     </${tag}>`;
   }).join("");
