@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<script>(()=>{const V='537c76ba';const chk=async()=>{try{const t=await (await fetch('index.html?t='+Date.now(),{cache:'no-store'})).text();const m=/app\.html\?v=(\w+)/.exec(t);if(m&&m[1]!==V){let k='ddcUpd'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1);}catch{return;}location.replace('app.html?v='+m[1]);}}catch{}};chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk();});setInterval(chk,300000);})();</script>
+<script>(()=>{const V='b875b6d7';const chk=async()=>{try{const t=await (await fetch('index.html?t='+Date.now(),{cache:'no-store'})).text();const m=/app\.html\?v=(\w+)/.exec(t);if(m&&m[1]!==V){let k='ddcUpd'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1);}catch{return;}location.replace('app.html?v='+m[1]);}}catch{}};chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk();});setInterval(chk,300000);})();</script>
 <meta name="robots" content="noindex">
 <script>if(!('serviceWorker' in navigator)||!navigator.serviceWorker.controller)location.replace('index.html?r=1');</script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1D2117"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="TEAM DDC"><link rel="apple-touch-icon" href="icon-192.png">
@@ -2656,6 +2656,86 @@ body.viewer .day-warn{display:none}
 #shareCard .sc-medals>.r3,#shareCard .vc-row.r3{--rc:#D3D8DE}#shareCard .sc-medals>.r4,#shareCard .vc-row.r4,#shareCard .sc-medals>.worst,#shareCard .vc-row.worst{--rc:#D08A52}
 #shareCard .sc-medals b,#shareCard .vc-row b{color:var(--rc)}
 #shareCard .sc-medals small,#shareCard .vc-row small{color:var(--dust)!important}
+.plot70,.month70{display:grid;grid-template-columns:minmax(0,1fr) 224px;gap:14px}
+.plot70 .trend,.sum70,.side70 button,.profiles70 .rl-p,.cal70{background:linear-gradient(145deg,#283020,#171e14);border:1px solid #48543b;border-radius:13px;box-shadow:0 5px 13px #10150732}
+.plot70 .trend{display:grid;align-items:center;padding:12px}
+#cumTrend h3 small{font:500 14px var(--body);color:var(--dust)}
+.side70{display:grid;gap:7px}.side70 button{display:grid;grid-template-columns:1fr auto;align-items:center;cursor:pointer;padding:8px 12px;text-align:left;border-left:4px solid var(--who);font-variant-numeric:tabular-nums;line-height:1.25}
+.side70 button:hover{border-color:var(--who)}.side70 button[aria-pressed=false]{opacity:.48}.side70 strong{color:var(--who);font-size:23px;text-align:right}.side70 small{font-size:11px;color:#c4c8b4}.side70 em{text-align:right;font:bold 13px var(--body);color:var(--dust)}.side70 .up{color:#9ee58b}.side70 .dn{color:#ff938c}
+.roles2.profiles70{padding:0;background:none;border:0}.profiles70 .rl-pg{grid-template-columns:repeat(auto-fit,minmax(min(100%,203px),1fr));gap:10px}
+.profiles70 .rl-p{display:block;text-align:center;padding:22px 11px 14px;background:radial-gradient(ellipse at top,color-mix(in srgb,var(--c) 14%,transparent),transparent 60%),linear-gradient(160deg,#293021,#161d14)}
+.profiles70 .rl-p>img,.profiles70 .rl-ph{width:66px;height:66px;margin:0 auto 13px;box-shadow:0 0 0 3px #171f12,0 0 0 5px var(--c);vertical-align:middle}
+.profiles70 .rl-p b{font-size:21px;line-height:1.4;color:var(--c)}.profiles70 .rl-role{display:inline-block;padding:3px 13px;margin:6px 0 13px;border-radius:24px;color:var(--bone);background:#161b12;border:1px solid #ffffff24}
+.profiles70 .rl-ln{grid-template-columns:28px minmax(18px,1fr) 32px 26px;gap:4px;height:29px;text-align:left}.profiles70 .rl-ln i{height:7px}.profiles70 .rl-ln u{background:var(--c);border-radius:7px}.profiles70 .rl-ln em{text-align:right;font-size:13px}
+.cal70{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;padding:12px;align-content:start}
+.cal70>strong{text-align:center;padding:4px;color:var(--dust)}.cal70>strong:first-child{color:#ff9887}.cal70>strong:nth-child(7){color:#98cefa}
+.cal70 .empty70,.cal70 .date70{display:grid;grid-template-columns:1fr auto;align-content:center;align-items:center;padding:7px;min-height:57px;gap:2px;text-align:left;background:#141a12;border-radius:8px;color:#9ca48f;border:1px solid transparent;font-size:15px}
+.cal70 .date70{color:var(--bone);background:#394730;border-color:#596747}.cal70 button{cursor:pointer}.cal70 button:hover{outline:2px solid var(--accent)}
+.cal70 .won{background:linear-gradient(135deg,#ffdc82,#e8a22c);color:#281c09}.cal70 .memory{background:#293240;border:1px dashed #94b4d9}
+.bird70{display:flex;align-items:center;justify-content:center;gap:3px;font-weight:800}.bird70 img{width:20px;height:auto}.date70 small{font-size:11px;white-space:nowrap;justify-self:start;background:#1e2b39;color:#c2defd;border-radius:4px;padding:1px 4px}.date70 small+.bird70{background:#1e2b39;color:#c2defd;font-size:12px;border-radius:5px}.date70 small+.bird70 img{width:14px}
+.sum70{display:flex;flex-direction:column;justify-content:center;gap:17px;padding:20px}.sum70>b{font-size:19px}.sum70 span{display:flex;align-items:center;justify-content:space-between;color:var(--dust)}.sum70 strong{font-size:21px;color:var(--bone)}.sum70 span:nth-child(n+4) strong{color:var(--gold)}.sum70 .other70{color:#c2defd;border-top:1px solid var(--line);padding-top:12px;font-size:13px}
+.list70 summary{cursor:pointer;color:var(--dust);padding:14px 3px;font-weight:700}
+@media(max-width:1020px){.month70{grid-template-columns:1fr}.sum70{flex-direction:row;flex-wrap:wrap;gap:12px;padding:12px}.sum70 span{gap:8px}.sum70 .other70{border:0;padding:0}}
+@media(max-width:810px){.plot70{grid-template-columns:1fr}.side70{grid-template-columns:1fr 1fr}.side70 button{padding:8px}.side70 small{grid-column:1/-1}.side70 em{grid-column:2;grid-row:3}.side70 strong{font-size:19px}.cal70{padding:5px;gap:3px}.cal70 .date70,.cal70 .empty70{display:flex;align-items:center;flex-direction:column;justify-content:center;padding:3px 0;font-size:13px;min-height:50px}.date70 small{padding:1px;font-size:10px;white-space:normal;text-align:center;word-break:keep-all}.bird70 img{width:15px}.bird70{font-size:11px}.sum70 strong{font-size:16px}}
+#ddcDuo71 .duo-c{padding:16px;border-radius:13px;background:linear-gradient(140deg,#303a29,#1a2017);box-shadow:inset 0 1px #fff1,0 5px 14px #080b0638;--gl:#b9cf89;border:1px solid #48503c;gap:12px}
+#ddcDuo71 .duo-best{--gl:#ffc351;border-color:#b78a39;background:radial-gradient(ellipse at top right,#64502a,#292c19 67%)}
+#ddcDuo71 .duo-worst{--gl:#fb906e;border-color:#865042}
+#ddcDuo71 .duo-st span{background:#10170f78;border-radius:6px;padding:7px 1px}
+#ddcDuo71 .duo-st b{font:700 16px Arial!important;color:#fcf6df}
+#ddcDuo71 .duo-sc em{font:800 30px Arial;color:var(--gl)}
+#ddcDuo71 .duo-sc i span{background:linear-gradient(90deg,color-mix(in srgb,var(--gl) 50%,#333520),var(--gl));border-radius:8px}
+#ddcDuo71 .duo .duo-c{background:radial-gradient(ellipse at bottom left,color-mix(in srgb,var(--gl) 19%,transparent),transparent 80%),#11160e;border-radius:19px}
+#ddcDuo71 .duo .duo-sc i{box-shadow:0 0 12px color-mix(in srgb,var(--gl) 18%,transparent)}
+#ddcDuo71 .duo .duo-sc em{text-shadow:0 0 20px color-mix(in srgb,var(--gl) 48%,transparent)}
+#ddcDuo71 .duo .duo-st span{background:#0004;border:1px solid #ffffff13}
+#maps71{display:grid;gap:14px;grid-template-columns:repeat(4,1fr)}
+#maps71 article{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;gap:12px;justify-content:end;border-radius:16px;border:1px solid #596047;background:#1e2419;padding:20px;min-height:330px}
+#maps71 article:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0c100afc 3%,#10140ecc 40%,#10140e18 90%),var(--im) center/cover;z-index:-1}
+#maps71 .mname{font-size:23px;font-weight:800;line-height:1.2;text-shadow:0 2px 5px #000}
+#maps71 .mname small{display:block;color:var(--cc);letter-spacing:2px;font:700 12px Arial;margin-bottom:7px}
+#maps71 .mwin{font:800 40px Arial;display:flex;align-items:center;gap:10px;color:#ffcc63}
+#maps71 .mwin img{width:32px}#maps71 .mtxt{display:flex;gap:10px;align-items:center;justify-content:space-between;color:#d4d6c8}
+#maps71 .mtxt b{color:white;font-size:21px}
+#maps71 .track{height:7px;border-radius:4px;background:#ffffff20;overflow:hidden}
+#maps71 .track i{display:block;width:var(--rate);background:var(--cc);height:100%}
+#maps71{grid-template-columns:1fr}
+#maps71 article{display:grid;grid-template-columns:1fr .7fr 1.6fr 1fr;min-height:92px;align-items:center;gap:15px}
+#maps71 article:before{background:linear-gradient(90deg,#0009,#20291c 38%),var(--im) left center/50% auto no-repeat}
+#maps71 .track{height:16px;grid-column:3;grid-row:1;mask:repeating-linear-gradient(90deg,black 0 8px,transparent 8px 10px)}
+#maps71 article:before{background:linear-gradient(90deg,#0009,#20291c 38%),var(--im,none) left center/50% auto no-repeat}
+#maps71 article{background:linear-gradient(100deg,#303d27,#20291c);grid-template-columns:1fr .75fr 1.6fr minmax(150px,1fr)}
+#maps71 .mname{overflow-wrap:anywhere}
+#ddcDuo71 .duo{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+#ddcDuo71 .duo-h{flex-wrap:wrap}
+@media(max-width:860px){
+#maps71 article{grid-template-columns:1fr 1fr;padding:13px;gap:10px}
+#maps71 .track{grid-column:1;grid-row:2;height:12px}
+#maps71 .mwin{font-size:28px;justify-content:end}
+#maps71 .mwin img{width:24px}
+#maps71 .mtxt{flex-wrap:wrap;gap:3px;font-size:13px}
+#maps71 .mtxt b{font-size:17px}
+#maps71 .mname{font-size:18px}
+#ddcDuo71 .duo .duo-c{padding:12px 9px}
+#ddcDuo71 .duo-st span{font-size:11px}
+}
+
+.month70.h08{grid-template-columns:minmax(0,1fr) 248px;gap:16px;font-variant-numeric:tabular-nums}
+.h08 .cal70{gap:8px;padding:16px;border-radius:18px;background:#192016;border-color:#566246}
+.h08 .cal70>:is(.date70,.empty70){min-height:83px;border-radius:10px;padding:8px 7px 14px;align-content:start}
+.h08 .cal70 .date70{background:#283521;color:#fbf4db;position:relative;overflow:hidden;grid-template-columns:auto 1fr}
+.h08 .date70>.bird70{justify-self:end;gap:3px;font-size:16px}
+.h08 .daily72{grid-column:1/-1;font-size:12px;color:#ced5c3;margin-top:4px;line-height:1.35;overflow-wrap:anywhere}
+.h08 .date70:after{content:"";position:absolute;inset:auto 6px 5px;height:4px;background:linear-gradient(90deg,#ffbc49 var(--pct),#ffffff15 0);mask:repeating-linear-gradient(90deg,black 0 5px,transparent 5px 7px)}
+.h08 .date70.memory{background:#183323;border:1px dashed #60b783;color:#bdffd0}
+.h08 .memory:after{background:linear-gradient(90deg,#85eaaa var(--pct),#ffffff15 0)}
+.h08 .sum70{background:linear-gradient(140deg,#323d2b,#161e13 80%);border-radius:18px;padding:21px;gap:22px}
+.h08 .sum70 strong{font:800 24px Arial}
+.h08 .sum70>b{border-bottom:1px solid #ffffff20;padding-bottom:15px;color:#fff4cb}
+.h08 .tag72{display:flex;align-items:center;flex-wrap:wrap;gap:2px;grid-column:1/-1}
+.h08 .date70 .tag72 small,.h08 .date70 .tag72 .bird70,.list70 .memo.hx{background:#123321;color:#9af1b7;border-color:#58ad76}
+.h08 .sum70 .other70,.h08 .memory .daily72{color:#9af1b7}
+@media(max-width:1070px){.month70.h08{grid-template-columns:1fr}.h08 .sum70{flex-flow:row wrap;align-items:center;gap:14px;padding:14px}.h08 .sum70>b{border:0;padding:0}.h08 .sum70 span{gap:7px}}
+@media(max-width:810px){.h08 .cal70{padding:4px;gap:3px}.h08 .cal70>:is(.date70,.empty70){padding:4px 1px 13px;justify-content:flex-start;min-height:86px}.h08 .date70>.bird70{font-size:11px}.h08 .daily72{font-size:10px;text-align:center;word-break:keep-all}.h08 .tag72{justify-content:center}.h08 .sum70 strong{font-size:17px}.h08 .date70:after{left:3px;right:3px}}
 </style>
 </head>
 <body class="viewer">
@@ -9893,13 +9973,21 @@ function cumMaps(days) {  // v139 맵별 치킨 누적 (판 목록이 있는 날
   const M = {};
   for (const d of days) for (const [k, [n, w, code]] of Object.entries(d.maps || {})) { const o = M[k] || (M[k] = {n: 0, w: 0, code}); o.n += n; o.w += w; o.code = o.code || code; }
   const L = Object.entries(M).sort((a, b) => b[1].w - a[1].w || b[1].n - a[1].n); if (!L.length) return "";
-  const maxW = Math.max(1, ...L.map(x => x[1].w)), tw = L.reduce((a, x) => a + x[1].w, 0), tn = L.reduce((a, x) => a + x[1].n, 0);
-  return `<div class="sec"><h3>맵별 치킨 (${tn}게임 · 치킨 ${tw}번 · 전체 치킨 비율 ${tn ? (tw / tn * 100).toFixed(1) : 0}%)</h3></div>
-    <div class="tbl mapwin"><table><thead><tr><th>맵</th><th class="c">치킨</th><th class="c">판 수</th><th class="c">치킨 비율</th><th>치킨</th></tr></thead><tbody>
-    ${L.map(([k, o]) => `<tr><td><span class="mc" style="--c:${mapColor(o.code || k)}"><i></i>${esc(k)}</span></td><td class="c"><b>${o.w ? `<img class="chick" src="${CHICK_HD}" alt="">${o.w}` : "0"}</b></td><td class="c">${o.n}</td><td class="c">${o.n ? Math.round(o.w / o.n * 100) : 0}%</td>
-      <td><div class="mwbar" title="치킨 ${o.w} / ${o.n}판"><i style="width:${o.n ? Math.min(100, o.w / o.n * 100) : 0}%"></i></div></td></tr>`).join("")}
-      <tr class="mw-tot"><td><b>전체</b></td><td class="c"><b><img class="chick" src="${CHICK_HD}" alt="">${tw}</b></td><td class="c">${tn}</td><td class="c"><b>${tn ? (tw / tn * 100).toFixed(1) : 0}%</b></td>
-      <td><div class="mwbar"><i style="width:${tn ? Math.min(100, tw / tn * 100) : 0}%"></i></div></td></tr></tbody></table></div>`;  /* v245 전체 치킨 비율 */
+  const tw=L.reduce((n,[,o])=>n+o.w,0),tn=L.reduce((n,[,o])=>n+o.n,0);
+  const info={"에란겔":["ERANGEL","#bce38c"],"미라마":["MIRAMAR","#ffd079"],"태이고":["TAEGO","#96ddd2"],"론도":["RONDO","#c3cbff"],"사녹":["SANHOK"],"비켄디":["VIKENDI"],"데스턴":["DESTON"],"카라킨":["KARAKIN"],"파라모":["PARAMO"],"헤이븐":["HAVEN"]};
+  const rate=(w,n)=>n?Math.min(100,Math.max(0,w*100/n)):0;
+  return `<div class="sec"><h3>맵별 치킨 <small style="font:500 14px var(--body);color:var(--dust)">${tn}게임 · ${tw}치킨 · 전체 승률 ${rate(tw,tn).toFixed(1)}%</small></h3></div>
+  <div id="maps71">${L.map(([k,o])=>{
+    const code=o.code||state?.map_codes?.[k]||Object.keys(MAP_CODE_NAME).find(c=>MAP_CODE_NAME[c]===k);
+    const name=MAP_CODE_NAME[k]||k, [en,col]=info[name]||[];
+    const pct=rate(o.w,o.n),image=code&&/^[a-z0-9_]+$/i.test(code)?`--im:url('api/map?code=${encodeURIComponent(code)}');`:"";
+    return `<article style="${image}--cc:${col||mapColor(code||name)};--rate:${pct}%">
+      <div class="mname">${en?`<small>${en}</small>`:""}${esc(name)}</div>
+      <div class="mwin"><img src="${CHICK_HD}" alt="치킨">${o.w}</div>
+      <div class="mtxt">${o.n}게임<b>${+pct.toFixed(1)}%</b></div>
+      <div class="track" role="meter" aria-label="${esc(name)} 승률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct.toFixed(1)}"><i></i></div>
+    </article>`;
+  }).join("")}</div>`;
 }
 const PCOL = ["#F2A900", "#7FB2E5", "#6FCF7F", "#E07A5F", "#C49BE8", "#5FD0C8"];
 function cumHall(days) {  /* 명예의 전당: 고른 기간의 날별 순위로 다시 셈 */
@@ -9930,13 +10018,11 @@ function cumRoles() {  /* v273 팀 내 역할 분담 · v276 M01: 위에 항목�
   const L = C.map(c => ({c, col: col(c), sh: K.map(([k], i) => sums[i] ? c.tot[k] / sums[i] * 100 : 0), ps: K.map(([k], i) => psums[i] ? ((c.tot_prev || {})[k] || 0) / psums[i] * 100 : null)}));
   const dlt = (v, p) => { if (p == null) return ""; const d = Math.round(v - p); return d ? `<s class="rl-d ${d > 0 ? "up" : "dn"}">${d > 0 ? "▲" : "▼"}${Math.abs(d)}</s>` : `<s class="rl-d">-</s>`; };
   L.forEach(o => o.main = o.sh.indexOf(Math.max(...o.sh)));
-  const top = K.map((_, i) => L.reduce((a, b) => b.sh[i] > a.sh[i] ? b : a));
-  const hl = K.map(([, , role], i) => sums[i] ? `<div class="rl-hc" style="--c:${top[i].col}"><span>${role}</span><b>${esc(top[i].c.name)}</b><em>${Math.round(top[i].sh[i])}<small>%</small></em></div>` : "").join("");
   const pg = L.map(o => { const src = pimg({nick: o.c.nick, name: o.c.name});
-    return `<div class="rl-p" style="--c:${o.col}">${src ? `<img src="${src}" alt="">` : `<span class="rl-ph">${esc(o.c.name.slice(0, 1))}</span>`}<div><b>${esc(o.c.name)}</b><span class="rl-role">${K[o.main][2]}</span>
+    return `<div class="rl-p" style="--c:${o.col}">${src ? `<img src="${src}" alt="">` : `<span class="rl-ph">${esc(o.c.name.slice(0, 1))}</span>`}<div><b>${esc(o.c.name)}</b><span class="rl-role">${o.sh[o.main]>0?K[o.main][2]:"기록 대기"}</span>
       ${K.map(([, l], i) => `<div class="rl-ln${i === o.main ? " on" : ""}"><span>${l}</span><i><u style="width:${Math.min(100, o.sh[i] * 2)}%"></u></i><em>${Math.round(o.sh[i])}<small>%</small></em>${dlt(o.sh[i], o.ps[i])}</div>`).join("")}</div></div>`; }).join("");
   return `<div class="sec"><h3>팀 내 역할 분담 <small style="font-size:13px;color:var(--dust);font-weight:400">공식 기록 누적 · 팀 전체 중 각자 몫 (똑같이 나누면 ${Math.round(100 / C.length)}%)</small></h3></div>
-    <div class="roles2"><div class="rl-hl">${hl}</div><div class="rl-pg">${pg}</div></div>`;
+    <div class="roles2 profiles70"><div class="rl-pg">${pg}</div></div>`;
 }
 function cumDuo() {  /* v175 듀오 궁합: 4명이 늘 같이 하니까 판 수·순위 대신 두 사람 사이에만 생기는 기록으로 */
   const nameOf = n => ((state.cumulative || []).find(c => c.nick.toLowerCase() === String(n).toLowerCase()) || {}).name || n;
@@ -9951,11 +10037,11 @@ function cumDuo() {  /* v175 듀오 궁합: 4명이 늘 같이 하니까 판 수
   L.sort((x, y) => y.score - x.score);
   const best = L[0], worst = L.length > 2 ? L[L.length - 1] : null;
   const st = (lbl, v, tip) => `<span title="${tip}">${lbl}<b>${v}</b></span>`;
-  return `<div class="sec"><h3>듀오 궁합</h3></div><p class="who duo-note">리플레이로 두 사람 사이에서만 생긴 일을 셌어요 (${best.g}판). 같이 다님 = 둘 다 살아 있을 때 60m 안에 붙어 있던 비율 · 살림 = 서로 기절에서 일으켜 세움 · 블루칩 = 죽은 짝을 블루칩으로 불러옴 · 합작 킬 = 한 명이 기절시키거나 거든 적을 다른 한 명이 처치 · 복수 = 짝을 쓰러뜨린 적을 1분 안에 잡음.</p>
+  return `<div id="ddcDuo71"><div class="sec"><h3>듀오 궁합</h3></div><p class="who duo-note">리플레이로 두 사람 사이에서만 생긴 일을 셌어요 (${best.g}판). 같이 다님 = 둘 다 살아 있을 때 60m 안에 붙어 있던 비율 · 살림 = 서로 기절에서 일으켜 세움 · 블루칩 = 죽은 짝을 블루칩으로 불러옴 · 합작 킬 = 한 명이 기절시키거나 거든 적을 다른 한 명이 처치 · 복수 = 짝을 쓰러뜨린 적을 1분 안에 잡음.</p>
     <div class="duo">${L.map(o => `<div class="duo-c ${o === best ? "duo-best" : o === worst ? "duo-worst" : ""}">
       <div class="duo-h"><b>${esc(nameOf(o.a))} <i>×</i> ${esc(nameOf(o.b))}</b>${o === best ? `<span class="duo-tag">최고의 듀오</span>` : o === worst ? `<span class="duo-tag bad">환장의 듀오</span>` : ""}</div>
       <div class="duo-sc"><em>${o.score}</em><small>점</small>${o.d == null ? "" : `<s class="duo-d ${o.d > 0 ? "up" : o.d < 0 ? "dn" : ""}">${o.d > 0 ? "▲" + o.d : o.d < 0 ? "▼" + -o.d : "-"}</s>`}<i><span style="width:${o.score}%"></span></i></div>
-      <div class="duo-st">${st("같이 다님", Math.round(o.tog * 100) + "%", "둘 다 살아 있을 때 60m 안에 있던 시간 비율")}${st("살림", o.rv + "번", "서로 기절에서 일으켜 세운 횟수")}${st("블루칩", o.bc + "번", "죽은 짝을 블루칩으로 불러온 횟수")}${st("합작 킬", o.co + "번", "한 명이 기절시키거나 거든 적을 다른 한 명이 처치")}${st("복수", o.rg + "번", "짝을 쓰러뜨린 적을 1분 안에 기절·처치")}</div></div>`).join("")}</div>`;
+      <div class="duo-st">${st("같이 다님", Math.round(o.tog * 100) + "%", "둘 다 살아 있을 때 60m 안에 있던 시간 비율")}${st("살림", o.rv + "번", "서로 기절에서 일으켜 세운 횟수")}${st("블루칩", o.bc + "번", "죽은 짝을 블루칩으로 불러온 횟수")}${st("합작 킬", o.co + "번", "한 명이 기절시키거나 거든 적을 다른 한 명이 처치")}${st("복수", o.rg + "번", "짝을 쓰러뜨린 적을 1분 안에 기절·처치")}</div></div>`).join("")}</div></div>`;
 }
 const TREND_FIX = {"황희권": "#5FD068", "조성용": "#E5484D"};  /* v317 점수 추이: 황희권 녹색 · 조성용 빨강 (나머지는 겹치지 않게 차례로) */
 function trendColors(list) {
@@ -9966,22 +10052,61 @@ async function cumTrend(rg) {  /* v171 팀원 점수 추이 비교 (고른 기�
   const box = $("#cumTrend"); if (!box) return;
   try { if (!playersData.length) playersData = (await api("api/players")).players || []; } catch { return; }
   if ($("#cumTrend") !== box) return;
-  const dates = [...new Set(playersData.flatMap(p => (p.history || []).map(h => h.date)))].filter(d => inRange(d, rg)).sort().slice(-20); if (dates.length < 2) { box.innerHTML = ""; return; }
+  const dates = [...new Set(playersData.flatMap(p => (p.history || []).map(h => h.date)))].filter(d => inRange(d, rg)).sort().slice(-20);
+  if(!dates.length){box.innerHTML="";return;}
   const all = playersData.flatMap(p => (p.history || []).filter(h => dates.includes(h.date)).map(h => h.total));
-  const lo = Math.floor(Math.min(...all) / 10) * 10, hi = Math.ceil(Math.max(...all) / 10) * 10 || 100, Wd = Math.max(300, Math.min(900, (box.clientWidth || Math.min(1180, document.documentElement.clientWidth - 32)) - 30)), H = Wd < 500 ? 200 : 230, pl = 40, pr = 16, pt = 12, pb = 26;  /* 화면 폭 그대로 그려서 글자가 작아지지 않게 */
-  const X = i => pl + i * (Wd - pl - pr) / (dates.length - 1), Y = v => pt + (hi - v) / Math.max(1, hi - lo) * (H - pt - pb);
-  const ticks = [lo, (lo + hi) / 2, hi].map(v => `<line x1="${pl}" x2="${Wd - pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(183,179,156,.14)"/><text x="${pl - 6}" y="${Y(v) + 4}" font-size="11" fill="#8f8b76" text-anchor="end">${Math.round(v)}</text>`).join("");
-  const xl = [...new Set([0, Math.floor((dates.length - 1) / 2), dates.length - 1])].map(i => `<text x="${X(i)}" y="${H - 6}" font-size="11" fill="#8f8b76" text-anchor="${i === 0 ? "start" : i === dates.length - 1 ? "end" : "middle"}">${dates[i].slice(5).replace("-", "/")}</text>`).join("");
+  const lo = Math.floor(Math.min(...all) / 10) * 10, hi = Math.ceil(Math.max(...all) / 10) * 10 || 100, Wd = Math.max(300, Math.min(800, box.clientWidth > 760 ? box.clientWidth - 268 : (box.clientWidth || 650) - 36)), H = Wd < 500 ? 210 : 270, pl = 40, pr = 16, pt = 12, pb = 26;  /* 화면 폭 그대로 그려서 글자가 작아지지 않게 */
+  const X = i => pl + i * (Wd - pl - pr) / Math.max(1, dates.length - 1), Y = v => pt + (hi === lo ? .5 : (hi - v) / (hi - lo)) * (H - pt - pb);
+  const ticks = [...new Set([lo,(3*lo+hi)/4,(lo+hi)/2,(lo+3*hi)/4,hi])].map(v => `<line x1="${pl}" x2="${Wd-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#dbe3b622"/><text x="${pl-6}" y="${Y(v)+4}" fill="#bec6ad" font-size="11" text-anchor="end">${v}</text>`).join("");
+  const step=Math.max(1,Math.ceil(dates.length/Math.floor((Wd-pl-pr)/52)));
+  const xl=dates.map((d,i)=>i!==dates.length-1&&(i%step||dates.length-1-i<step&&i!==0)?"":`<text x="${X(i)}" y="${H-5}" font-size="11" fill="#b6bca4" text-anchor="${i===0?"start":i===dates.length-1?"end":"middle"}">${d.slice(5).replace("-","/")}</text>`).join("");
+  const last=dates.at(-1);
+  const cards=playersData.map((p,pi)=>{
+    const hs=(p.history||[]).filter(h=>h.date<=last && h.total!=null).sort((a,b)=>a.date.localeCompare(b.date));
+    const now=hs.at(-1),prev=hs.at(-2);
+    const diff=prev?Math.round((+sc(now.total)- +sc(prev.total))*10)/10:null;
+    const label=!prev?"비교 기록 없음":(Date.parse(now.date)-Date.parse(prev.date)===86400000?"전날":prev.date.slice(5).replace("-","/"))+" 대비";
+    return {p,pi,now,diff,label};
+  }).sort((a,b)=>(b.now?.date||"").localeCompare(a.now?.date||"")||((b.now?.total??-Infinity)-(a.now?.total??-Infinity)));
   const TC = trendColors(playersData);
   const lines = playersData.map((p, pi) => { const col = TC[pi], pts = dates.map((d, i) => { const h = (p.history || []).find(q => q.date === d); return h ? [X(i), Y(h.total), h] : null; }).filter(Boolean);
-    return `<g class="tr-l" data-i="${pi}"><polyline points="${pts.map(q => q[0] + "," + q[1]).join(" ")}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linejoin="round"/>${pts.map(q => `<circle cx="${q[0]}" cy="${q[1]}" r="3.2" fill="${col}"/><circle class="lc-hit" cx="${q[0]}" cy="${q[1]}" r="10" fill="transparent" tabindex="0" data-tip="${esc(p.name)} · ${q[2].date.slice(5).replace("-", "/")} · ${sc(q[2].total)}점 · ${q[2].rank}위"/>`).join("")}</g>`; }).join("");
-  box.innerHTML = `<div class="sec"><h3>점수 추이 (최근 ${dates.length}일)</h3></div><div class="trend"><div class="tr-leg">${playersData.map((p, pi) => `<button type="button" data-tr="${pi}" aria-pressed="true"><i style="background:${TC[pi]}"></i>${esc(p.name)}</button>`).join("")}</div>
-    <svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="팀원 점수 추이">${ticks}${xl}${lines}</svg></div>`;
+    const area=pi===cards[0].pi && pts.length>1 ? `<defs><linearGradient id="ddcArea70" x2="0%" y2="100%"><stop stop-color="${col}" stop-opacity=".26"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><polygon points="${pts[0][0]},${H-pb} ${pts.map(q=>q[0]+","+q[1]).join(" ")} ${pts.at(-1)[0]},${H-pb}" fill="url(#ddcArea70)" pointer-events="none"/>`:"";
+    return `<g class="tr-l" data-i="${pi}">${area}<polyline points="${pts.map(q => q[0] + "," + q[1]).join(" ")}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linejoin="round"/>${pts.map(q => `<circle cx="${q[0]}" cy="${q[1]}" r="3.2" fill="${col}"/><circle class="lc-hit" cx="${q[0]}" cy="${q[1]}" r="10" fill="transparent" tabindex="0" data-tip="${esc(p.name)} · ${q[2].date.slice(5).replace("-", "/")} · ${sc(q[2].total)}점 · ${q[2].rank}위"/>`).join("")}</g>`; }).join("");
+  box.innerHTML = `<div class="sec"><h3>점수 추이 <small>최근 ${dates.length}일</small></h3></div><div class="plot70">
+    <div class="trend"><svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="팀원 점수 추이">${ticks}${xl}${lines}</svg></div>
+    <div class="side70">${cards.map(({p,pi,now,diff,label})=>`<button type="button" data-tr="${pi}" aria-pressed="true" style="--who:${TC[pi]}" title="선택하면 그래프 표시 전환">
+    <b>${esc(p.name)}</b><strong>${now?sc(now.total):"—"}</strong><small>${now?now.date.slice(5).replace("-","/")+" · ":""}${label}</small>
+    <em class="${diff>0?"up":diff<0?"dn":""}">${diff==null?"—":diff===0?"→ 0.0":(diff>0?"▲ +":"▼ −")+sc(Math.abs(diff))}</em></button>`).join("")}</div></div>`;
   box.querySelectorAll("[data-tr]").forEach(b => b.onclick = () => { const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on)); box.querySelector(`.tr-l[data-i="${b.dataset.tr}"]`)?.classList.toggle("off", !on); });
+}
+function month70(rows,y,m){
+  if(!rows.length||!y||!m)return "";
+  const first=new Date(y,m-1,1).getDay(),count=new Date(y,m,0).getDate(),byDay=new Map(rows.map(d=>[+d.date.slice(-2),d]));
+  const official=rows.filter(d=>!d.memory),games=official.reduce((n,d)=>n+(d.games||0),0),wins=official.reduce((n,d)=>n+(d.wins||0),0);
+  const side=rows.reduce((n,d)=>n+(d.memory?d.games:d.side_count||0),0),sideWins=rows.reduce((n,d)=>n+(d.memory?d.wins||0:d.side_wins||0),0);
+  const chick=n=>n>0?`<span class="bird70"><img src="${CHICK_HD}" alt="치킨">${n}</span>`:"";
+  const cells=Array.from({length:count},(_,i)=>{
+    const day=i+1,d=byDay.get(day);
+    if(!d)return `<span class="empty70">${day}</span>`;
+    const tag=d.has_detail?"button":"div",extra=d.memory?d.games:d.side_count;
+    const msg=d.date+" "+(d.memory?"비공식 ":"")+d.games+"게임"+(d.wins!=null?" 치킨 "+d.wins+"회":"")+(d.side_count?" · 비공식 "+d.side_count+"게임 치킨 "+d.side_wins+"회":"");
+    const rate=d.games>0 && d.wins!=null?Math.max(0,Math.min(100,100*d.wins/d.games)):null;
+    const score=rate==null?"—":Number(rate.toFixed(1))+"%";
+    const note=d.memory?"비공식":extra?"공식":"";
+    return `<${tag} class="date70 ${d.memory?"memory":d.wins?"won":""}" ${d.has_detail?'type="button" data-open="'+d.date+'"':""} title="${esc(msg)} · ${note} 승률 ${score}" aria-label="${esc(msg)} · ${note} 승률 ${score}" style="--pct:${rate||0}%">
+      <b>${day}</b>${chick(d.wins)}
+      <span class="daily72">${d.games}판 · ${score}</span>
+      ${extra||d.memory?`<span class="tag72"><small>비공식${d.memory?"":" +"+extra}</small>${d.side_wins?chick(d.side_wins):""}</span>`:""}
+    </${tag}>`;
+  }).join("");
+  const missing=official.some(d=>d.wins==null), value=missing?"—":wins;
+  return `<div class="month70 h08"><div class="cal70">${[..."일월화수목금토"].map(k=>`<strong>${k}</strong>`).join("")}${"<i></i>".repeat(first)}${cells}</div>
+    <div class="sum70"><b>공식 기록</b><span>플레이 일수 <strong>${official.length}일</strong></span><span>총 경기 <strong>${games}</strong></span><span>치킨 <strong>${value}</strong></span><span>승률 <strong>${games&&!missing?(100*wins/games).toFixed(1)+"%":"—"}</strong></span>
+    ${side?`<span class="other70">비공식 ${side}게임 · 치킨 ${sideWins}회</span>`:""}</div></div>`;
 }
 function bindHist(box, months, dir) {  /* v284 지난 기록 칸의 버튼들 */
   if (!box) return;
-  if (dir) box.querySelectorAll(".hist-mon>div,.tbl.history").forEach(e => e.classList.add(dir > 0 ? "hm-prev" : "hm-next"));
+  if (dir) box.querySelectorAll(".hist-mon>div,.month70").forEach(e => e.classList.add(dir > 0 ? "hm-prev" : "hm-next"));
   box.querySelectorAll("[data-hm]").forEach(b => b.onclick = () => { const d = +b.dataset.hm, i = months.indexOf(histYM) + d; if (!months[i]) return; histYM = months[i]; renderCumulative(d); });
   box.querySelectorAll("[data-open]").forEach(b => b.onclick = () => openDay(b.dataset.open));
   box.querySelectorAll("[data-recap]").forEach(b => b.onclick = () => openRecap(b.dataset.recap));
@@ -10031,11 +10156,11 @@ function renderCumulative(histOnly = 0) {
     <div class="sec history-sec"><h3>지난 기록</h3></div>
     <div id="histBox"><div class="hist-mon">
       <button type="button" class="btn" data-hm="1" ${mi < months.length - 1 ? "" : "disabled"} aria-label="이전 달">‹</button>
-      <div><b>${hy}년 ${hm}월</b><span>${inMonth.length}일 · ${mGames}게임 · 치킨 ${mWins}번</span>${state.recaps?.[histYM] && histYM < new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 7) ? `<button type="button" class="btn recap-btn" data-recap="${histYM}">▶ ${hm}월 리캡 보기</button>` : ""}</div>
+      <div><b>${hy}년 ${hm}월</b>${state.recaps?.[histYM] && histYM < new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 7) ? `<button type="button" class="btn recap-btn" data-recap="${histYM}">▶ ${hm}월 리캡 보기</button>` : ""}</div>
       <button type="button" class="btn" data-hm="-1" ${mi > 0 ? "" : "disabled"} aria-label="다음 달">›</button>
     </div>
-    <div class="tbl history"><table><thead><tr><th>날짜</th><th>게임 수</th><th>치킨</th><th>순위 (1등부터)</th><th class="del-col"></th></tr></thead>
-      <tbody>${hist}</tbody></table></div></div></div>`
+    ${month70(inMonth,hy,hm)}<details class="list70"><summary>날짜별 순위 및 기록 관리</summary><div class="tbl history"><table><thead><tr><th>날짜</th><th>게임 수</th><th>치킨</th><th>순위 (1등부터)</th><th class="del-col"></th></tr></thead>
+      <tbody>${hist}</tbody></table></div></details></div></div>`
     : `<div class="notice"><strong>아직 누적 기록이 없어요</strong>
        어워즈 탭에서 분석하거나 '최근 14일 한 번에 분석'을 누르면 여기에 쌓여요.</div>`;
   if (histOnly && $("#histBox")) {  /* v284 지난 기록 달 넘김: 그 부분만 바꿔 끼움 (나머지 화면은 그대로) */
