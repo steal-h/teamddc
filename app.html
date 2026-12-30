@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<script>(()=>{const V='a1d2504b';const chk=async()=>{try{const t=await (await fetch('index.html?t='+Date.now(),{cache:'no-store'})).text();const m=/app\.html\?v=(\w+)/.exec(t);if(m&&m[1]!==V){let k='ddcUpd'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1);}catch{return;}location.replace('app.html?v='+m[1]);}}catch{}};chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk();});setInterval(chk,300000);})();</script>
+<script>(()=>{const V='692915a7';const chk=async()=>{try{const t=await (await fetch('index.html?t='+Date.now(),{cache:'no-store'})).text();const m=/app\.html\?v=(\w+)/.exec(t);if(m&&m[1]!==V){let k='ddcUpd'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1);}catch{return;}location.replace('app.html?v='+m[1]);}}catch{}};chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk();});setInterval(chk,300000);})();</script>
 <meta name="robots" content="noindex">
 <script>if(!('serviceWorker' in navigator)||!navigator.serviceWorker.controller)location.replace('index.html?r=1');</script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1D2117"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="TEAM DDC"><link rel="apple-touch-icon" href="icon-192.png">
@@ -4327,6 +4327,20 @@ function confetti(t) {
 }
 
 /* 1·2등 결정: 남은 두 명의 이름이 돌다가 1등에서 멈춤 */
+// Reel travel in rows. Integrate the speed so position and speed match at both joins.
+const reel93={ramp:.5,brake:1.8,end:4.2,rows:22}
+function travel93(t){
+ const {ramp,brake,end,rows}=reel93
+ const speed=2*rows/(end+brake-ramp)
+ if(t<=0)return 0
+ if(t>=end)return rows
+ if(t<ramp){
+   const u=t/ramp
+   return speed*ramp*u*u*u*(1-u/2)
+ }
+ if(t<brake)return speed*(t-ramp/2)
+ return rows-speed*(end-t)**2/(2*(end-brake))
+}
 const ddcArt=(()=>{const sum=a=>a.reduce((x,y)=>x+y,0);
 // 1600 × 900 stage. Each shot is a pure function of time, including backwards seeks.
 const PI=Math.PI,T=2*PI,{cos,sin,pow,max,min,abs,floor,sqrt}=Math;
@@ -4461,12 +4475,12 @@ return function(cv,kind,data,s,img){
  }
  c.clearRect(0,0,1600,900)
  if(kind==='slot'){
- let y=22*(1-(1-min(1,s/2.9))**1.65),h=232,z=ease(s,2.54,2.9)
+ let y=travel93(s),h=232,z=ease(s,reel93.end-.43,reel93.end)
  fade(1-z,()=>{text('오늘의 최우수 플레이어는?',800,211,49,pale,KO,'center',1300,5)
  for(let j of [-1,1]){rule(800,450+125*j,544,1,pale);for(let n=-3;n<=3;n++)fill(dim,800+j*596,447+n*34,n?12:24,4)}
  })
  clip(200,341,1200,218,()=>{for(let n=max(0,floor(y)-1);n<=min(22,floor(y)+2);n++){
- let f=abs(n-y);fade((1-.48*min(1,f))*clamp(1.35-f)*(n===22?1:1-z),()=>text(data[n],800,450+h*(n-y),150-48*min(1,f),white,KS,'center',987,6))
+ let f=abs(n-y);fade((1-.48*min(1,f))*clamp(1.35-f)*(n===22?1:1-z),()=>text(data[n],800,450+h*(n-y),150,white,KS,'center',987,6))
  }})
  return y
  }
@@ -4554,14 +4568,14 @@ function ddcSequence(top){
 }
 async function slotDecide(t,stage,top){
  const cv=ddcScene(stage),seq=ddcSequence(top)
- const duration=2.9
- let prev=-1
+ const duration=reel93.end
+ let prev=0
  await ddcRun(t,duration,s=>{
    const y=ddcArt(cv,'slot',seq,reduceMotion?(s<duration-.01?0:duration):s)
-   const idx=Math.round(y)
-   if(idx!==prev&&!reduceMotion){
+   const idx=Math.floor(y)
+   if(idx>prev&&idx<reel93.rows&&!reduceMotion){
      prev=idx
-     sfx.tick(1-s/duration*.4)
+     sfx.tick(1-.4*Math.max(0,(s-reel93.brake)/(duration-reel93.brake)))
    }
  })
  if(t!==showToken)throw 'skip'
