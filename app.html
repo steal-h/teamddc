@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<script>(()=>{const V='e258ae1f';const chk=async()=>{try{const t=await (await fetch('index.html?t='+Date.now(),{cache:'no-store'})).text();const m=/app\.html\?v=(\w+)/.exec(t);if(m&&m[1]!==V){let k='ddcUpd'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1);}catch{return;}location.replace('app.html?v='+m[1]);}}catch{}};chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk();});setInterval(chk,300000);})();</script>
+<script>(()=>{const V='362fcc73';const chk=async()=>{try{const t=await (await fetch('index.html?t='+Date.now(),{cache:'no-store'})).text();const m=/app\.html\?v=(\w+)/.exec(t);if(m&&m[1]!==V){let k='ddcUpd'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1);}catch{return;}location.replace('app.html?v='+m[1]);}}catch{}};chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk();});setInterval(chk,300000);})();</script>
 <meta name="robots" content="noindex">
 <script>if(!('serviceWorker' in navigator)||!navigator.serviceWorker.controller)location.replace('index.html?r=1');</script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1D2117"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="TEAM DDC"><link rel="apple-touch-icon" href="icon-192.png">
@@ -2915,7 +2915,7 @@ dialog.omBox::backdrop{background:#10170fc7}
 .chart84 .trend{background:#22291d;border:none;margin-top:14px;padding:12px 6px}
 .chart84 svg{display:block;cursor:crosshair}.chart84 .trend line:not(#cursor84){stroke-dasharray:4 5}
 .chart84 .read84{margin:12px 0 3px;font-size:13px;gap:6px 20px;font-weight:600}
-.chart84 input[type=range]{width:100%;accent-color:#e5c473;cursor:pointer}
+
 #histBox .cal70{background:#23291c}
 #histBox .empty70{background:#2a3022}
 #histBox .date70{background:#343e29;border-color:#556142}
@@ -3005,6 +3005,25 @@ dialog.omBox::backdrop{background:#10170fc7}
  #show #showRow .show-mini small{font-size:clamp(8px,2.5vw,11px)}
  #show #showRow .show-mini b{font-size:clamp(12px,3.5vw,17px)}
 }
+</style><style>
+.chart84 .pt111{margin-left:3px;font:600 .56em var(--body);opacity:.86}
+.chart84 .read84 .pt111{font-size:.82em}
+.chart84 .trend svg:focus-visible{outline:1px solid var(--accent);outline-offset:-2px}
+.h83 .top83 .person83 .pos83{padding:0;font:800 23px/1 var(--body);letter-spacing:-.04em;color:#ffda74;text-shadow:0 0 9px #e9bb4344}
+#why104{width:max-content;max-width:min(245px,90vw)}
+@media(max-width:720px){
+ .controls.v86 .dbig,.controls.v86 .dp-wrap,.controls.v86 .dlabel{min-width:0;max-width:100%}
+ .controls.v86 .dp-wrap{padding:10px clamp(6px,2.6vw,14px)}
+ .controls.v86 .dlabel{gap:5px;flex-wrap:wrap;white-space:normal;word-break:keep-all}
+ .controls.v86 #dMain.prior111{font-size:clamp(16px,5.2vw,23px);white-space:nowrap;letter-spacing:-.035em}
+ .controls.v86 #dDow{font-size:clamp(10px,3vw,13px);white-space:nowrap}
+ .controls.v86 .dico{width:16px;height:16px;margin:0}
+ .controls.v86 .dp-cal{max-width:calc(100vw - 48px)}
+ .bgx-head .bgx-d{white-space:normal;overflow-wrap:anywhere;letter-spacing:0;font-size:11px}
+}
+#showStage .ddc79>canvas.vault111{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;pointer-events:none}
+#showStage .ddc79:has(.vault111){transform:none}
+#showTitle{z-index:2;pointer-events:none;text-shadow:0 2px 6px #000}
 </style></head>
 <body class="viewer">
 <div class="wrap">
@@ -3462,6 +3481,9 @@ function showTab(name) {
   ["awards", "cards", "cum"].forEach(t => $("#tab-" + t).classList.toggle("hidden", name !== t));
   if (name === "cum") {
     cumPane = "rank";
+    const records111=document.querySelector('#cum [data-bs="r"]');
+    if(records111)records111.click();
+    else if(!document.querySelector('#cum [data-bs="w"]'))boardSub="r";
     document.querySelector('#cum [data-cp="rank"]')?.click();
     const c = $("#cum"); c.classList.remove("page-in"); void c.offsetWidth; c.classList.add("page-in"); }
   if (name === "cards") loadCards();
@@ -4598,9 +4620,19 @@ return function(cv,kind,data,s,img){
  fade(ease(s,5.86,6.3),()=>fill('#131a15'));return
  }
  c.clearRect(0,0,1600,900)
+ function frame111(){
+  const w=cv.width,h=cv.height,z=min(max(w/1600,h/900),w/990,h/580)
+  c.setTransform(1,0,0,1,0,0)
+  fill('#111910',0,0,w,h)
+  c.setTransform(z,0,0,z,w/2-800*z,h/2-450*z)
+ }
  function vault109(t){
   if(vaultPlate109.naturalWidth){
    c.drawImage(vaultPlate109,838,2,832,465,0,0,1600,900)
+   if(cv.classList.contains('vault111')){
+    fill(grad(0,0,0,900,'#111910ff','#11191030','#11191000','#11191000','#11191030','#111910ff'))
+    fill(grad(0,0,1600,0,'#111910ff','#11191000','#11191000','#11191000','#11191000','#111910ff'))
+   }
    withG(()=>{
     fill(grad(0,0,0,900,'#121a13bb','#121a1300','#121a1300','#121a13bb'))
     c.globalCompositeOperation='screen'
@@ -4611,6 +4643,7 @@ return function(cv,kind,data,s,img){
  }
  if(kind==='slot'){
   const y=travel93(s)
+  if(cv.classList.contains('vault111'))frame111()
   vault109(s)
   clip(375,338,850,206,()=>{
    for(let n=floor(y);n<=min(50,floor(y)+1);n++){
@@ -4621,9 +4654,18 @@ return function(cv,kind,data,s,img){
   })
   return y
  }
+ const full111=kind==='slotAward'&&cv.classList.contains('vault111')
+ if(full111){
+  const r=cv.parentElement.getBoundingClientRect(),v=cv.getBoundingClientRect()
+  const a=cv.width/v.width,b=cv.height/v.height
+  c.setTransform(a*r.width/1600,0,0,b*r.height/900,a*(r.left-v.left),b*(r.top-v.top-(innerWidth<=1100||matchMedia('(max-height:530px) and (orientation:landscape)').matches?innerHeight*.03:0)))
+ }
  if(kind==='slotAward'&&s<.48){
+  c.save()
+  if(full111)frame111()
   vault109(6.45+s)
-  fade(ease(s,.18,.48),()=>{c.globalCompositeOperation='destination-out';c.fillRect(0,0,1600,900)})
+  fade(ease(s,.18,.48),()=>{c.globalCompositeOperation='destination-out';c.setTransform(1,0,0,1,0,0);c.fillRect(0,0,cv.width,cv.height)})
+  c.restore()
  }
  const p=data,win=p.rank===1,fromSlot=kind==='slotAward',k=ease(s,fromSlot?.18:0,.83),v=out(s,.47,1.85),g=[gold,'#dec18d','#cdd9d6','#d6a48a','#b1bfa1'][p.rank]||pale
  fade(k,()=>{
@@ -4633,6 +4675,10 @@ return function(cv,kind,data,s,img){
  wreath(1130,450,258,out(s,.16,1.45),g,win?s:null)
  if(img){withG(()=>{ring(1130,450,198,g,2);c.clip();let z=396/min(img.width,img.height);c.drawImage(img,1130-z*img.width/2,450-z*img.height/2,z*img.width,z*img.height)})}
  })
+ if(full111&&k<1){
+  const m=c.getTransform(),z=min(max(cv.width/1600,cv.height/900),cv.width/990,cv.height/580)
+  c.setTransform(lerp(z,m.a,k),0,0,lerp(z,m.d,k),lerp(cv.width/2-800*z,m.e,k),lerp(cv.height/2-450*z,m.f,k))
+ }
  const name110=KS
  fade(fromSlot?1:k,()=>text(p.name,fromSlot?lerp(800,415,k):415,fromSlot?lerp(440,418,k):418,fromSlot?146+12*k:158,win?'#ffda80':white,name110,'center',fromSlot?765-79*k:686,fromSlot?18-12*k:6))
 }
@@ -4711,6 +4757,7 @@ function ddcSequence(top){
 }
 async function slotDecide(t,stage,top){
  const cv=ddcScene(stage),seq=ddcSequence(top)
+ cv.classList.add("vault111");size87(cv)
  const duration=reel93.end
  let prev=0
  await ddcRun(t,duration,s=>{
@@ -4748,9 +4795,11 @@ async function ddcHonour(p,r,t,stage){
    ;[220,329.63].forEach((f,i)=>SX.T(sfxOut(),at+i*.108,f,.92,.105,'sine',null,.044))
  }
  const awardKind=win&&r.ranking.length>1?'slotAward':'award'
+ if(awardKind==="slotAward"&&!reduceMotion){cv.classList.add("vault111");size87(cv)}
  ddcArt(cv,awardKind,p,reduceMotion?2:0)
  if(reduceMotion)await wait(1250,t)
  else await ddcRun(t,1.86,s=>ddcArt(cv,awardKind,p,s))
+ if(cv.classList.contains('vault111')){cv.classList.remove('vault111');size87(cv);ddcArt(cv,'award',p,1.86)}
  if(cd?.move){await tierChange(stage,fx,cd,t);await wait(2250,t)}
  else await wait(win?1550:865,t)
  if(big){
@@ -10966,7 +11015,7 @@ const WIMG = {"ACE32": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAG4AAAAgCA
 Object.assign(WIMG, {"Pan": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACEAAAAgCAQAAAA2sdlBAAACQUlEQVR42p2UPWgUURRGz3uzkfiT+BMSMY1giCJiYSNIgmmEFBEEg2ClCCJYamMhaG1AtNRGQS0FK9FOQZuAWiiIShpDUAwiIlETs/OOxW4Sk5lkN36vGHbuzNlv3v3eDQYEOljLBNDHUQ6ynXX8Zpzn3OcZDRSMVLjGYaZ5z0b6iYvq8oSb5GzjHt+p/d1SiY/9bq8PrKlqblKTuVUXdE6sSHHhCX+72RF1ZtErziOrTjvrGcNyiKde8LSWvj6nWXVkeRfXfe/PuvnllExO2WMwliF6rOqKgDkft8WsiIhsYhYJDTqXIcN0kRefjBynlUTD5pNoYwDIioh+aOih3n26ywqRHU0iILCmHLG+aQTsKUf8oXm1QTHikc9lt5fZjfEyx5EX2ERHIBAYLUcfUXMbKak/7BRDMZ2tvmsCMqveKE8n4skGh8x6fcBYHvDIXd6QkTeIFRwglbU/IolfVJG8pDOSkwhI4jxbSEumGtRvbKBChYxAlZxUd5ioEsiIzNBCpJMrpOIZwSju85QDXnaysAe5jxxyh5ecUHVYbClu58Lq8qwP/eiU037zpRfdO1/r8KrJGfuWQmqXaMVsfrdb7Xa7Hc7VMmN95A361V8eEisL+VjsIlhZNNr+/RVsEXc7YfKMLGSkZJwajMZiCuvjd6df1Fu2z3kpQ6y0KuJ+p9QxB2sfulpEDXJM/Wbyju2rd0G9HyN+dcjXjtkbZNUKZFR5xScOM8qG/0HUjsVW3jLKLtr/50NqacG9fnDSwb/97Uaot2XCtwAAAABJRU5ErkJggg==", "Machete": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACEAAAAgCAQAAAA2sdlBAAAB0UlEQVR42p3VPWtUURDG8dm9NwmBKPiCaIiiaFR8RdDORsRK8APY+QVSWvlBQirTW1iJlRCRoEgU0pgmEskSU4UoBJPsy8/ibm42upu9d+8U98xw+DPnmTlzQiKE02ZNi7ZXykIYMWUVW86qqJZHPLMIdjAzSB7hPba1tMDt8pBwxALq2LTsk5CqlNViwgoa/ljAc2GoHCIRJq2ihbqWR0JaLotEuKrWBrRsuFVGkeyXCteto6GJmgvFIXuLVLjZhjTwzcmikP1lKtzwM4d8NCaKNFqnkx1nDQ11zBWDHHRT4ZpaDvngaP/j/BtIhct+5JB5x/pB/g+lwmQH5HM/YbsFE+Gi7zlk0fhhkO7hRDhnCXV1LDnfu2N7pZcIZ3xBXQMrrvSC9JYpEU6YzyFr7nSHHFauRBjzLodsuN/tFh/eNlVh1NscsuWJUD04T/q1b1UY8QZ1TbRM5fGCiGzzsFftUdDEa6OdRS5ynbPEZ7GraRdznT1bbKxkT8OM7NvGVxN79Sk63jLIS5t+tUHLe51SfMxmVThl3FM1sO6ekJZ5MSp5MS9ZV8dvD8tksY8ZFh5o2cG2x2EQGxKm28JuDIaoSBy3kukaA1pVuGvRphd/AcG0y8Qp6BiUAAAAAElFTkSuQmCC", "Crowbar": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACEAAAAgCAQAAAA2sdlBAAABo0lEQVR42p2Vu0oEMRSG/8nEQvDS2KwXVLAQYRFrK0URBCt9AgsLQQQtFATtLARfQlRUbEQQfAMLL+9gYSFYCF6WFfezyIqzuzM7iSfFTBLmm5xvkjMiRnSzzwtlLhhGGBTShJjnCXjmhjJvjIdCxDIA23QiCtzyTDuGKARxygOTCGERA8BW9d4b0YNFxESIFsQZ73Ri/JNxl7jaNRh6KHMYsg7V5R0jloBFf0jjkEUcAWOJ1TVtEaqLSEYtuleHinqVVFFepHANYogS1wib/3nThy1iFtj1MZI1YREbwEI+JHvKIk6AkTytjTrrtbaqqA/3On+dSa2DfHLZXGtzVRYxDew0M5K3cSxiHZjLhuTvPos45puhrDqSrTOp1ehOrSrqS5UUrR6nwCD6KHGenozfgY4RU8BmGsS3NlnEGjDTuNH8y6wrAmX667Xm66zV+iCjUVVqtAaUe6f1k6NaI0E/HWLEBLCWhIQh3IOrwMSf1lCEgxxQovdXq7/OpNZIt4o1KlMVG9wMosAHp673H4SzUOSRPbr+k4gLo4ratKKCrn4AwA+qCFAtuMsAAAAASUVORK5CYII=", "Sickle": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAgCAQAAADQmBIFAAACBklEQVR42p3VT4hNYRjH8ee89wyZBTHyb4Gys2Cn/ImNkoWVUqIsLG1mY8NKY6xIykKxk52VSFEWlETKn5KymEmmSczCAnPvnTsfi3Muhjv3nnufd3NO532+7/v7vc/znhDlyNSE3HEPzJhyXiaX/f7eY7QfkhAOeq6IFq6IfkFJWOYaaJjXjkuWqFWDtTFrPUVTHU33XDetgTFhqBook6zwCrPgrm1CGMcPTXuFWhVQTbiLn6gbFUJuieUeo+WjEVnpYQ9pp0rMJ3uEJJVyN/hsDvdF7/MLa33VwGubFviRC/tLwefK966gcfDCyH+Tc+FMiTrQy6nwHm+s7jAxkwt3MOeLjd2dCk2T1i+yXpKsNKGFJ1K3mgrTdndxoCbs0FDHxW5OhV2/G6TzyMtzncWRxVFRoZ9y4Saavtmy2LLRu9Rkaoa9BS8t7exUtd6uCVt918CNzvIqXhJy4Vjp1IlOqKqgIvUqGn7a/n+5VAdlanLPMO+dYWmhU9VBxbFsNqOJW//K6wdUyDlUOjW6ENUfqEgdQ13Lzr+d6hdUNPJDtEwaKW+vAUAhyawxZQ73/lx5/YMKOfvMq+Ns26lBQEXq6dL0/QV6MFCBuo2Waetk0qCgJFlhwhweSfJBQcWejpbyxgaXVvxYh3zQMouTKQYNkaIZlyPF0mjGqsF31C7PC945LH4BGsH5KQ0sT08AAAAASUVORK5CYII=", "판처파우스트": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACIAAAAgCAQAAADdhmJCAAACS0lEQVR42p3VPYhcVRjG8efeOzO7M7Obnc0ua4hRdGMMKAppjGgR0CqClaTQSmFBEAloZxGxEDsb0UIhFkJIuZ2NX9iJEMWPwq+VFIqgosavLJmZ+7PYFVfdZObmvc09p/jzPuc9z3MKSZk6SVKkjO3/RlUoU+dgjud8Psu32UyVcTSkKN3oY4xtWPeYJTMKafJFrGHo7zqpr9MMUqbIV/ktrdSRUZK1HE47ZRM1Zap8ng8jSZFW6tyWRzOXTjNI8nPeTrElLkXkodyTTtpNDrbQdtQXYKw2xjm3mNWa9kyqZ5Iyv+Sj/JqVLKZInWR/lrORH1Jt9zexkyh0zLvOcad9D0bY8LCBjmq6EUdUevZadcJZ57dHPnTGEd3JsnYuKj1LVj3gHIZqvOMm/Und/HtZqPStOOZdjA2x7pDelTG7bXYsusPrGBvhDTdfGbP7dsfA7c6iNsIZB/SUzSDRNnDYy+rtWb1gn+7ljHl5pS17rHreJYyMPWnOTFNIVPa43tP+QO0DR/W1m0KiNO9aT/gJvO9Ovd1iYtJtLM3ZZ8134BPH9P4varK9Cn0rHvQ1+NJ9ev/NvmlcWuhadr9PwTdOmDO7EzOd2QuzltzrPfCjR8zvxEyfpDP2usub4ILHLfyDaRLIHYuOWAcXPWVRd+sWN0p1bQO3eg1c8qzlLUwzSLQsOOQlQ9RetN+ssikkKgtu8JxN8IqBdnPIlh0OOOVPvOUanVbz5zvj/J46p3Mhd+fVDKOQq6oi3bRTpcjFbF4tZOu9LDPOOP4Cr/y27lBz6+EAAAAASUVORK5CYII=", "박격포": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACEAAAAgCAQAAAA2sdlBAAAC0klEQVR42p2VS2hdVRSGv73PvqlYkFKxRVBLcWQR0wpW47sRq9UMVLCU4gv60CgoTq0oToRisdCZQlB0UKsDQYpUfGWgtlpaMqiCCCoStIimRpOa5N5zPgf35ObcG/K47gMH9uN8a629/rUO0vVTE1/xCy82GOT/AfZaVw+LWfeImrhL1bP2G4zdImriw6r+4SYxSneIJO6xUMe8rpx3haiJj6g6bt8cYPmI2RByZ7y7nHeFqIn3Wbdw2tvaARJZakQSde7hCImcUfpZRU6onFiWF1udUqftdbc/ixiWG0g0usVhz6uj7vSAk37pgBuqkKXv4EO1bu6w+50dHzd1uTQiiTc46pQzNlSdUUcccOPyvEjijZ5rWc6dsuGEj3aeXAxws+Nq4T7f8Gl7HVYHxRVNYS+OSOKt/q3q7nItOKIerOpyYUQSb3fCXH1W7DG5wug+ddwNs+W1MCKJ/U7aUF9s2czEXlVP2WO2mC5q4p2et6EeqDgdxLWedcJ/fLk9mPke3OW/1tXXxVSxFky+6zd+5aduXUgXURxwqtLUQgf+VV/wd/d63NVzu5GMRCKjBmznAxKJYzxGT9NE2/iVc3zLLRxkiJw0W4c5DRrk1ClYSwCOso1pZijaPhc4yYMUPMRp/uQJ6mQAiR1s4jIuYDUZlwAZkSHG+IW3+YvQ8qQAzjDOdk5ymq/Zxfd8TqTAU6X2VYuyFlSnXdfs0JWbetJJL3KPusXn1WQ04ON+5A7ft+4xL7XPwk98xjc9Mk+HmVd51D5XOiQG3/E5MeH9/uhG16n3iviDd3iln3nI0IFI4ks+JW72QoPR414veI0PiCsd8XKj0ZtcIw46WM196UVwp4eMhnLvWk+4ai7O9ZW4Q3trq9zG1b7XQmfifg9HApEC+KlMYiQgcZ4mmmkdYz1XlO1XIq9xIrUEFEtE9d2JCIzxHT2VNP/GW93/2bd1rvwH2dE1M4zCPswAAAAASUVORK5CYII="}, {"Pan Projectile": null, Crossbow: WIMG.Crossbow});  /* v277 근접·특수 무기 */
 WIMG["Pan Projectile"] = WIMG.Pan; WIMG["Machete Projectile"] = WIMG.Machete; WIMG["Crowbar Projectile"] = WIMG.Crowbar; WIMG["Sickle Projectile"] = WIMG.Sickle;
 const WDEF = {ar: "M416", dmr: "Mini 14", sr: "Kar98k", smg: "UMP", sg: "S1897", lmg: "M249", hg: "P1911", th: "수류탄", melee: "Pan", sp: "Crossbow"};
-let boardSub = (() => { try { return localStorage.getItem("ddcBoardSub") || ""; } catch { return ""; } })();
+let boardSub = "r";
 let group84="main"
 const groupOf84=k=>['ar','dmr','sr','smg','sg','lmg'].includes(k)?'main':'other'
 function filter84(W){
@@ -11127,20 +11176,30 @@ async function cumTrend(rg) {  /* v171 팀원 점수 추이 비교 (고른 기�
   const ends=end86.map(v=>`<g data-i="${v.i}" class="tr-l"><path d="M${Wd-pr+5} ${v.y} L${Wd-pr+17} ${v.label}" stroke="${TC[v.i]}"/><text x="${Wd-pr+20}" y="${v.label+4}" fill="${TC[v.i]}" font-size="12" font-weight="700">${v.value}</text></g>`).join('')
   box.innerHTML=`<div class="sec"><h3>점수 추이</h3></div><div class="chart84">
    <div class="bar84"><b>${dates[0].slice(5).replace('-','/')} — ${last.slice(5).replace('-','/')} · ${dates.length}일</b>${[5,10,20].map(v=>`<button type="button" data-range84="${v}" aria-pressed="${v===span84}">최근 ${v}일</button>`).join('')}</div>
-   <div class="side70">${cards.map(({p,pi,now,diff,label})=>`<button type="button" data-tr="${pi}" aria-pressed="false" style="--who:${TC[pi]}" title="선택한 선수 강조 · 다시 누르면 해제"><b>${esc(p.name)}</b><em class="${diff>0?'up':diff<0?'dn':''}">${diff==null?'—':diff===0?'→ 0.0':(diff>0?'▲ +':'▼ −')+sc(Math.abs(diff))}</em><strong>${now?sc(now.total):'—'}</strong><small>${now?now.date.slice(5).replace('-','/')+' · '+label:'기간 내 기록 없음'}</small><span class="max86">${peak86[pi]?'◎ 최고 '+sc(peak86[pi].best)+'점 · '+dates[peak86[pi].j].slice(5).replace('-','/'):'—'}</span></button>`).join('')}</div>
+   <div class="side70">${cards.map(({p,pi,now,diff,label})=>`<button type="button" data-tr="${pi}" aria-pressed="false" style="--who:${TC[pi]}" title="선택한 선수 강조 · 다시 누르면 해제"><b>${esc(p.name)}</b><em class="${diff>0?'up':diff<0?'dn':''}">${diff==null?'—':diff===0?'→ 0.0':(diff>0?'▲ +':'▼ −')+sc(Math.abs(diff))}</em><strong>${now?sc(now.total)+'<span class="pt111">점</span>':'—'}</strong><small>${now?now.date.slice(5).replace('-','/')+' · '+label:'기간 내 기록 없음'}</small><span class="max86">${peak86[pi]?'◎ 최고 '+sc(peak86[pi].best)+'점 · '+dates[peak86[pi].j].slice(5).replace('-','/'):'—'}</span></button>`).join('')}</div>
    <div class="trend"><svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="팀원 점수 추이">${ticks}${xl}<line id="cursor84" y1="${pt}" y2="${H-pb}" stroke="#e7cc88" stroke-dasharray="3 4"/>${lines}${ends}</svg></div>
-   <div class="read84"></div><input aria-label="날짜별 점수 비교" type="range" min="0" max="${dates.length-1}" value="${dates.length-1}"></div>`
-  const slider=box.querySelector('input[type=range]'),svg=box.querySelector('svg')
+   <div class="read84"></div></div>`
+  const svg=box.querySelector('.trend svg')
+  let currentIndex=dates.length-1
+  svg.setAttribute('tabindex','0')
+  svg.setAttribute('role','slider')
+  svg.setAttribute('aria-valuemin','0')
+  svg.setAttribute('aria-valuemax',dates.length-1)
   function inspect(i){
-    slider.value=i
+    currentIndex=i
+    svg.setAttribute('aria-valuenow',i)
+    svg.setAttribute('aria-valuetext',dates[i])
     const line=box.querySelector('#cursor84')
     line.setAttribute('x1',X(i));line.setAttribute('x2',X(i))
     box.querySelector('.read84').innerHTML='<b>'+dates[i]+'</b>'+playersData.map((p,j)=>{
      let h=p.history?.find(v=>v.date===dates[i]&&valid84(v))
-     return `<span style="color:${TC[j]}">${esc(p.name)}　${h?sc(h.total):'—'}</span>`
+     return `<span style="color:${TC[j]}">${esc(p.name)}　${h?sc(h.total)+'<span class="pt111">점</span>':'—'}</span>`
     }).join('')
   }
-  slider.oninput=()=>inspect(+slider.value)
+  svg.onkeydown=e=>{
+    const pos={ArrowLeft:currentIndex-1,ArrowRight:currentIndex+1,Home:0,End:dates.length-1}[e.key]
+    if(typeof pos==='number'){e.preventDefault();inspect(Math.max(0,Math.min(dates.length-1,pos)))}
+  }
   svg.onpointermove=svg.onclick=e=>{let m=svg.getScreenCTM();if(m)inspect(Math.max(0,Math.min(dates.length-1,Math.round(((e.clientX-m.e)/m.a-pl)/(Wd-pl-pr)*(dates.length-1)))))}
   box.querySelectorAll('[data-range84]').forEach(b=>b.onclick=()=>{span84=+b.dataset.range84;cumTrend(rg)})
   inspect(dates.length-1)
@@ -11156,7 +11215,7 @@ async function cumTrend(rg) {  /* v171 팀원 점수 추이 비교 (고른 기�
         if(active===i)svg.appendChild(el)
       })
     })
-    inspect(+slider.value)
+    inspect(currentIndex)
   }
   btns.forEach(b=>b.onclick=()=>{
     let i=+b.dataset.tr
@@ -11212,7 +11271,7 @@ function hallRows83(list){
  if(!prev||prev.counts[0]!==p.counts[0]||prev.avg!==p.avg||prev.days!==p.days)place=j+1
  const leader=place===1&&p.days>0,src=pimg(p),rate=p.days?(100*p.counts[0]/p.days).toFixed(1)+'%':'—'
  const title=p.counts.map((n,i)=>(i+1)+'등 '+n+'회').join(' · ')
- return `<tr class="${leader?'top83':''}"><td><div class="person83"><span class="pos83" aria-label="${p.days?place+'위':'기록 없음'}">${leader?'<svg viewBox="0 0 48 50" aria-hidden="true"><path d="M11 4l8 5 5-8 5 8 8-5-3 11H14z"/><path fill="#fff0ae" d="M14 16h20v2H14zM24 5l2 5-2 3-2-3z"/><path d="M23 48Q6 44 5 23" stroke="#ce9842" stroke-width="1.1" fill="none"/><path transform="translate(6 27) rotate(-12)" d="M0 0Q-5-4-1-10Q2-6 0 0" /><path transform="translate(8 33) rotate(-33)" d="M0 0Q-5-4-1-10Q2-6 0 0" /><path transform="translate(11 39) rotate(-50)" d="M0 0Q-5-4-1-10Q2-6 0 0" /><path transform="translate(16 44) rotate(-65)" d="M0 0Q-5-4-1-10Q2-6 0 0" /><path transform="translate(22 47) rotate(-78)" d="M0 0Q-5-4-1-10Q2-6 0 0" /><g transform="translate(48) scale(-1 1)"><path d="M23 48Q6 44 5 23" stroke="#ce9842" stroke-width="1.1" fill="none"/><path transform="translate(6 27) rotate(-12)" d="M0 0Q-5-4-1-10Q2-6 0 0" /><path transform="translate(8 33) rotate(-33)" d="M0 0Q-5-4-1-10Q2-6 0 0" /><path transform="translate(11 39) rotate(-50)" d="M0 0Q-5-4-1-10Q2-6 0 0" /><path transform="translate(16 44) rotate(-65)" d="M0 0Q-5-4-1-10Q2-6 0 0" /><path transform="translate(22 47) rotate(-78)" d="M0 0Q-5-4-1-10Q2-6 0 0" /></g></svg>':''}${p.days?String(place).padStart(2,'0'):'–'}</span>
+ return `<tr class="${leader?'top83':''}"><td><div class="person83"><span class="pos83" aria-label="${p.days?place+'위':'기록 없음'}">${p.days?String(place).padStart(2,'0'):'–'}</span>
  <span class="face83">${src?'<img alt="" src="'+esc(src)+'">':esc(p.name.slice(0,1))}</span>
  <div><b>${esc(p.name)}</b><div class="who">${esc(p.nick)}</div></div></div></td>
  ${p.counts.map((n,i)=>`<td class="c ${['first','second','third','last'][i]}${n?'':' zero'}"><span>${n}</span></td>`).join('')}
@@ -11274,7 +11333,7 @@ function renderCumulative(histOnly = 0) {
   document.querySelectorAll("[data-open]").forEach(b => b.onclick = () => openDay(b.dataset.open));
   document.querySelectorAll("[data-gr]").forEach(b => b.onclick = () => { growRange = b.dataset.gr; document.querySelectorAll("[data-gr]").forEach(x => x.classList.toggle("on", x === b)); $("#growBox").innerHTML = growthCharts(); });
   $("#growBox")?.addEventListener("click", e => { const k = e.target.closest("[data-gm]"); if (!k) return; growMetric = +k.dataset.gm; $("#growBox").innerHTML = growthCharts(); });
-  document.querySelectorAll("[data-bs]").forEach(b => b.onclick = () => { if (boardSub === b.dataset.bs) return; boardSub = b.dataset.bs; try { localStorage.setItem("ddcBoardSub", boardSub); } catch {}
+  document.querySelectorAll("[data-bs]").forEach(b => b.onclick = () => { if (boardSub === b.dataset.bs) return; boardSub = b.dataset.bs; 
     document.querySelectorAll("[data-bs]").forEach(x => x.setAttribute("aria-selected", String(x === b))); document.querySelectorAll("[data-bsp]").forEach(x => x.hidden = x.dataset.bsp !== boardSub); });
   document.querySelectorAll("[data-bopen]").forEach(b => b.onclick = () => openDay(b.dataset.bopen));
   document.querySelectorAll("[data-recap]").forEach(b => b.onclick = () => openRecap(b.dataset.recap));
@@ -11328,6 +11387,7 @@ document.addEventListener("click", e => { if (!e.target.closest(".dp-wrap")) $("
     const v = desc.get.call(inp), m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(v || "");
     if (!m) { $("#dMain").textContent = "날짜 고르기"; $("#dDow").textContent = ""; return; }
     const d = new Date(+m[1], +m[2] - 1, +m[3]), thisYear = +m[1] === new Date().getFullYear();
+    $("#dMain").classList.toggle("prior111",!thisYear);
     $("#dMain").textContent = `${thisYear ? "" : m[1] + "년 "}${+m[2]}월 ${+m[3]}일`;
     const today = state?.today, yest = today ? new Date(new Date(today + "T00:00:00").getTime() - 864e5).toLocaleDateString("sv-SE") : null;
     $("#dDow").textContent = DOW[d.getDay()] + "요일" + (v === today ? " · 오늘" : v === yest ? " · 어제" : "");
@@ -11732,12 +11792,19 @@ function visitStart() {
  function hide(){active?.removeAttribute('aria-describedby');active=null;tip.hidden=true}
  function show(el){
   hide();active=el;tip.textContent=el.dataset.why;tip.hidden=false;el.setAttribute('aria-describedby',tip.id)
-  const r=el.getBoundingClientRect(),h=tip.offsetHeight,w=tip.offsetWidth
-  tip.style.left=Math.max(6,Math.min(innerWidth-w-6,r.left+(r.width-w)/2))+'px'
-  tip.style.top=(r.top>h+10?r.top-h-7:r.bottom+7)+'px'
+  const r=el.getBoundingClientRect()
+  place111(r.left+r.width/2,r.top,r.bottom)
+ }
+ function place111(x,y,b){
+  const w=tip.offsetWidth,h=tip.offsetHeight
+  const l=b===undefined?(x+w+22>innerWidth?x-w-14:x+14):x-w/2
+  const below=(b??y)+14
+  tip.style.left=Math.max(6,Math.min(innerWidth-w-6,l))+'px'
+  tip.style.top=Math.max(6,Math.min(innerHeight-h-6,below+h+6>innerHeight?y-h-12:below))+'px'
  }
  const card=e=>e.target.closest?.('.hlx [data-why]')
- document.addEventListener('pointerover',e=>{if(e.pointerType==='mouse'&&card(e)&&card(e)!==active)show(card(e))})
+ document.addEventListener('pointerover',e=>{if(e.pointerType==='mouse'&&card(e)&&card(e)!==active){show(card(e));place111(e.clientX,e.clientY)}})
+ document.addEventListener('pointermove',e=>{if(active&&e.pointerType==='mouse'&&card(e)===active)place111(e.clientX,e.clientY)})
  document.addEventListener('pointerout',e=>{if(e.pointerType==='mouse'&&active===card(e)&&active&&!active.contains(e.relatedTarget))hide()})
  document.addEventListener('pointerdown',e=>{const c=card(e);if(!c)hide();else if(e.pointerType!=='mouse')active===c?hide():show(c)})
  document.addEventListener('focusin',e=>{if(card(e)?.matches(':focus-visible'))show(card(e))})
