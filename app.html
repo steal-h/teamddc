@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<script>(()=>{const V='52a04cea';const chk=async()=>{try{const t=await (await fetch('index.html?t='+Date.now(),{cache:'no-store'})).text();const m=/app\.html\?v=(\w+)/.exec(t);if(m&&m[1]!==V){let k='ddcUpd'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1);}catch{return;}location.replace('app.html?v='+m[1]);}}catch{}};chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk();});setInterval(chk,300000);})();</script>
+<script>(()=>{const V='4b3339d6';const chk=async()=>{try{const t=await (await fetch('index.html?t='+Date.now(),{cache:'no-store'})).text();const m=/app\.html\?v=(\w+)/.exec(t);if(m&&m[1]!==V){let k='ddcUpd'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1);}catch{return;}location.replace('app.html?v='+m[1]);}}catch{}};chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk();});setInterval(chk,300000);})();</script>
 <meta name="robots" content="noindex">
 <script>if(!('serviceWorker' in navigator)||!navigator.serviceWorker.controller)location.replace('index.html?r=1');</script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1D2117"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="TEAM DDC"><link rel="apple-touch-icon" href="icon-192.png">
@@ -3456,7 +3456,7 @@ function rpWarnTri(c, x, y, col, a) {  // 캔버스용 경고 삼각형
   c.beginPath(); c.moveTo(x, y - 2); c.lineTo(x, y + 1.6); c.moveTo(x, y + 3.6); c.lineTo(x, y + 3.7); c.stroke(); c.restore();
 }
 const fmt = n => Number(n).toLocaleString("ko-KR");
-const sc = n => Number(n).toFixed(1);
+const sc = n => Number(n).toFixed(2).replace(/(\.\d)0$/, "$1");
 const LABELS = [["damage","딜량"],["kills","킬"],["dbnos","기절"],["assists","어시"],["revives","소생"],["survival","생존"],["bluechip","블루칩"]];
 function pcBars(parts) {  /* v265 점수 구성 막대 (날짜 넘기기에서도 같이 씀) */
   return LABELS.map(([k, l]) => { const w = state.weights[k] || 1, v = parts?.[k] ?? 0, pct = Math.max(0, Math.min(100, v / w * 100));
@@ -4784,7 +4784,7 @@ return function(cv,kind,data,s,img){
  text('MVP',424,213,102,grad(0,158,0,273,'#fff9dc','#ebbc63','#aa7833'),DG,'center',460,8)
  text('최우수 플레이어',424,290,29,'#f6deac',KO,'center',580,6)
  for(const d of [-1,1])line(424+d*108,212,424+d*(108+131*K),212,'#d6b471',1.5)
- text((Number(p.total)*h).toFixed(1)+'점',424,591,87,'#fffcf1',KO,'center',655)
+ text(sc(Number(p.total)*h)+'점',424,591,87,'#fffcf1',KO,'center',655)
  text('TEAM DDC   /   GAME AWARDS',424,707,20,'#cbc5a7',MON,'center',650,3)
  if(img)withG(()=>{ring(1130,450,198,g,2);c.clip();let z=396/min(img.width,img.height);c.drawImage(img,1130-z*img.width/2,450-z*img.height/2,z*img.width,z*img.height)})
  })
@@ -4803,7 +4803,7 @@ return function(cv,kind,data,s,img){
  }
  fade(k,()=>{
  text((win?'MVP':p.rank+'위')+'   /   '+(p.award||'TEAM DDC'),415,248,41,g,KO,'center',640,2)
- text((Number(p.total)*v).toFixed(1)+'점',415,606,85,white,KO,'center',500)
+ text(sc(Number(p.total)*v)+'점',415,606,85,white,KO,'center',500)
  if(win)glow(1130,450,445,'#ac82352b')
  wreath(1130,450,258,out(s,.16,1.45),g,win?s:null)
  if(img){withG(()=>{ring(1130,450,198,g,2);c.clip();let z=396/min(img.width,img.height);c.drawImage(img,1130-z*img.width/2,450-z*img.height/2,z*img.width,z*img.height)})}
@@ -10866,7 +10866,7 @@ function openScore(r) {  // v78: 설명만 간결하게 (점수 표는 뺌)
       <li><b>절대평가</b><span>만점 기준을 채우면 그 항목 만점이에요. 덜 하면 곡선으로 받아서, 기준의 절반이면 약 70%, 4분의 1이면 50%를 받아요.</span></li>
       <li><b>평균 생존</b><span>실제로 살아 있던 시간만 세요. 죽어 있던 시간은 빼고, 블루칩 비행기에 탄 순간부터 다시 세요.</span></li>
       <li><b>블루칩 보너스</b><span>공식 기록일 합계로 1명당 ${w.bluechip_per_person ?? 5}점${w.bluechip_per_person>0&&w.bluechip_three_bonus>0?', 3명 이상이면 한 번만 +'+w.bluechip_three_bonus+'점':''}. 최대 ${w.bluechip}점까지 더해요.</span></li>
-      <li><b>감점</b><span>팀킬이나 팀원 기절 1회당 ${w.teamkill_penalty}점, 자살 1회당 ${w.suicide_penalty ?? 5}점, 기절당함 1회당 ${w.downed_penalty ?? .5}점을 빼요.</span></li>
+      <li><b>감점</b><span>팀킬이나 팀원 기절 1회당 ${w.teamkill_penalty}점, 자살 1회당 ${w.suicide_penalty ?? 5}점, 기절당함 1회당 ${w.downed_penalty ?? .25}점을 빼요.</span></li>
     </ol>
     <p class="score-note">헤드샷 비율과 평균 순위는 기록으로만 보여주고 점수에는 넣지 않아요. 4인 스쿼드는 팀 순위가 넷 다 같기 때문이에요.</p>`;
   $("#scoreDlg").showModal();
@@ -11571,7 +11571,7 @@ function openSettings() {
     ["bluechip_per_person", "블루칩 1명당 보너스"], ["bluechip_three_bonus", "블루칩 3명 달성 추가점"], ["bluechip", "블루칩 보너스 최대"],
     ["teamkill_penalty", "팀킬·팀원 기절 1회당 감점"], ["suicide_penalty", "자살 1회당 감점"], ["downed_penalty", "기절당함 1회당 감점"]];
   const AK = [["damage", "판당 딜량"], ["kills", "판당 킬"], ["dbnos", "판당 기절"], ["assists", "판당 어시"], ["revives", "판당 소생"], ["survival_min", "판당 생존(분)"], ["curve", "점수 곡선 (1 직선, 0.5 너그럽게)"]];
-  $("#wgrid").innerHTML = WK.map(([k, l]) => `<label>${l}<input type="number" min="0" max="200" step="0.5" data-w="${k}" value="${state.weights[k] ?? 0}"></label>`).join("")
+  $("#wgrid").innerHTML = '<p class="help" style="grid-column:1/-1">0.01점 단위로 입력할 수 있어요. 기절당함 감점에 0.25를 입력하면 3회에 0.75점이 차감돼요.</p>' + WK.map(([k, l]) => `<label>${l}<input type="number" min="0" max="200" step="0.01" inputmode="decimal" required data-w="${k}" value="${state.weights[k] ?? 0}"></label>`).join("")
 
     + `<p class="help" style="grid-column:1/-1;margin:6px 0 0">만점 기준 (판당 이만큼 하면 그 항목 만점)</p>`
     + AK.map(([k, l]) => `<label>${l}<input type="number" min="0" step="any" data-abs="${k}" value="${state.abs_full?.[k] ?? ""}"></label>`).join("")
@@ -11585,7 +11585,7 @@ function openSettings() {
     Object.entries(linked).forEach(([k, v]) => { const i = $(`[data-cf="${k}"]`); i.disabled = on; if (on) i.value = v; }); };
   $("#cfLink").onchange = cfSync; document.querySelectorAll("[data-abs]").forEach(i => i.addEventListener("input", cfSync)); cfSync();
   const sumW = () => { const v = k => +($(`[data-w="${k}"]`).value || 0);
-    $("#wsum").innerHTML = `총점 <span class="wsum">${["damage", "kills", "dbnos", "assists", "revives", "survival"].reduce((a, k) => a + v(k), 0)}점</span> (블루칩은 이 위에 더해지는 보너스). 100점이 아니어도 괜찮아요.<br>블루칩 일일 합계 · ${[1,2,3,4].map(n=>n+"명 "+Math.min(v("bluechip"),n*v("bluechip_per_person")+(n>=3&&v("bluechip_per_person")>0?v("bluechip_three_bonus"):0))+"점").join(" / ")}`; };
+    $("#wsum").innerHTML = `총점 <span class="wsum">${["damage", "kills", "dbnos", "assists", "revives", "survival"].reduce((a, k) => a + Math.round(v(k)*100), 0)/100}점</span> (블루칩은 이 위에 더해지는 보너스). 100점이 아니어도 괜찮아요.<br>블루칩 일일 합계 · ${[1,2,3,4].map(n=>n+"명 "+Math.min(v("bluechip"),n*v("bluechip_per_person")+(n>=3&&v("bluechip_per_person")>0?v("bluechip_three_bonus"):0))+"점").join(" / ")}`; };
   document.querySelectorAll("[data-w]").forEach(i => i.oninput = sumW); sumW();
   $("#wnames").value = Object.entries(state.weapon_names || {}).map(([a, b]) => `${a} = ${b}`).join("\n");
   const rs = state.replay_img_scan || {}, RN = {grenade: "수류탄", molotov: "화염병", smoke: "연막탄", flash: "섬광탄", sticky: "점착 폭탄", c4: "C4",
